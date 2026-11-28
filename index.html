@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Classical Library v1.6.1 AV</title><meta name="theme-color" content="#182b45"><meta name="description" content="クラシックCD・DVD・Blu-rayの所有盤管理"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><style>:root{font-family:system-ui,'Yu Gothic',sans-serif;color:#202a38;background:#f3f5f8}*{box-sizing:border-box}body{margin:0}header{background:#182b45;color:white;padding:22px max(18px,calc((100% - 1100px)/2))}header h1{margin:0;font-size:23px}header small{color:#c6d4e4}main{max-width:1100px;margin:auto;padding:20px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}button,.btn{cursor:pointer;border:1px solid #cad2dd;background:white;color:#23364c;padding:10px 14px;border-radius:9px;font-size:14px}button.primary{background:#225d99;color:white;border-color:#225d99}button:disabled{opacity:.5;cursor:wait}.tab.active{background:#225d99;color:white}section{background:white;padding:20px;border:1px solid #dce2e9;border-radius:14px;margin-bottom:15px}h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:14px 0 9px}.muted,small{color:#657386}label{display:block;font-size:13px;font-weight:650;margin:10px 0 4px}input,select,textarea{width:100%;border:1px solid #bfc9d5;border-radius:8px;padding:10px;font:inherit;background:white}textarea{min-height:72px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}.card{border:1px solid #dce2e9;border-radius:10px;padding:12px;margin:10px 0}.result{cursor:pointer}.result:hover{background:#f1f6fc}.pill{display:inline-block;background:#eaf1f9;border-radius:20px;padding:3px 8px;font-size:12px}.cover{width:100px;height:100px;object-fit:contain;background:#edf0f3;border-radius:8px}.item{display:flex;gap:12px;align-items:flex-start}.item .content{flex:1;min-width:0}.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{padding:12px;background:#eef3f8;border-radius:9px;min-width:130px}.stat strong{display:block;font-size:23px}.notice{background:#fff8e8;padding:12px;border-radius:9px;font-size:13px}.disc{border-left:3px solid #8faaca;padding-left:12px;margin:12px 0}.work{margin:9px 0;padding:8px;background:#f2f6fa;border-radius:7px}.movement{margin-left:15px;padding-top:3px;font-size:13px}.track{padding:4px 0;border-bottom:1px solid #edf0f4;font-size:13px}.danger{color:#a42c34}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar input{flex:1;min-width:170px}#message{margin:10px 0;color:#225d99;font-weight:600}.imagebox{display:flex;gap:12px;flex-wrap:wrap}.imagebox img{width:110px;height:110px;object-fit:contain;background:#eee}.subtle{font-size:12px;color:#657386}details{margin-top:12px}summary{cursor:pointer;font-weight:600}@media(max-width:650px){main{padding:12px}section{padding:14px}.grid,.three{grid-template-columns:1fr}header{padding:18px}.cover{width:76px;height:76px}} .work-toggle{display:block;width:100%;text-align:left;background:transparent;border:0;padding:0;color:inherit;font-weight:700}.work-toggle:hover{text-decoration:underline}.work-toggle:focus-visible{outline:2px solid #225d99}.work .movement-list[hidden]{display:none}.work .movement-list{margin-top:5px}.work .work-heading{display:flex;gap:6px;align-items:center}.work .chevron{font-size:12px;color:#53647b}.work .work-meta{font-size:12px;color:#657386}.work .movement{line-height:1.5}.work{margin:9px 0;padding:9px;background:#f2f6fa;border-radius:7px} .owner-result{border:1px solid #dce2e9;border-radius:10px;padding:12px;margin:10px 0}.owner-result strong{display:block}.owner-status{font-weight:700;color:#225d99}.owner-status.exact{color:#187044}.owner-meta{font-size:13px;color:#53647b;margin-top:4px}.owner-empty{padding:12px;background:#fff8e8;border-radius:8px}.owner-search{position:sticky;top:0;background:white;padding:6px 0;z-index:2}@media(max-width:650px){header h1{font-size:20px}button,.btn{min-height:43px}nav button{flex:1 1 auto} .owner-result{padding:14px}input,select{font-size:16px} .stats{gap:6px}.stat{min-width:100px;padding:9px}} </style></head><body><header><h1>♫ My Classical Library <small>v1.6.1 AV</small></h1><small>クラシックCD・DVD・Blu-ray・BOX・録音／映像コレクション管理</small></header><main><nav><button class="tab active" data-tab="library">コレクション</button><button class="tab" data-tab="owner">所有確認</button><button class="tab" data-tab="register">新規登録</button><button class="tab" data-tab="lookup">規格番号検索</button><button class="tab" data-tab="backup">バックアップ</button></nav><div id="message" role="status"></div><div id="library"><section><h2>所有コレクション</h2><div class="stats"><div class="stat"><strong id="albumCount">0</strong>CD・映像作品・BOX</div><div class="stat"><strong id="discCount">0</strong>ディスク合計</div><div class="stat"><strong id="workCount">0</strong>収録トラック</div></div><label>コレクションを検索</label><div class="grid"><div><label>メディア別</label><select id="mediaFilter"><option value="">すべて</option><option>CD</option><option>DVD</option><option>Blu-ray</option></select></div><div><label>検索</label><input id="filter" placeholder="曲名・指揮者・作曲家・出演者・演出家・レーベル・規格番号"></div></div><div class="actions"><button id="fillComposers">既存データの作曲家を補完（確認付き）</button></div><p class="subtle">作曲家・指揮者・作品名で絞り込めます。自動補完は候補が明確な場合のみ実施し、既存の入力を上書きしません。</p><div class="actions"><button id="hierarchyToggle">作品・楽章表示：ON</button><button id="expandAllWorks">全楽章を表示</button><button id="collapseAllWorks">全楽章を閉じる</button></div><div id="items"></div></section></div><div id="owner" class="hidden"><section><h2>外出先で所有盤を確認</h2><p class="notice">v1.5：HTTPSのWebサイトとして設置するとホーム画面への追加・オフライン起動ができます。所有データは端末ごとに保存されます。バックアップ画面からGoogleドライブで手動同期できます。</p><p class="muted">規格番号・バーコード・作曲家・作品・指揮者などから所有盤を探します。検索対象は、この端末に保存または読み込んだデータです。</p><div class="owner-search"><label for="ownerQuery">CDの背表紙や商品情報を入力</label><input id="ownerQuery" autocomplete="off" placeholder="例：415 124-2 / ブルックナー 8 / ジュリーニ"><div class="actions"><button id="ownerClear">検索を消す</button><button id="ownerBackup">JSONを読み込む</button></div></div><p id="ownerCount" class="subtle"></p><div id="ownerResults" aria-live="polite"></div><p class="notice">重要：この版には端末間の自動同期機能はありません。バックアップ画面からGoogleドライブで手動同期できます。Windowsの「バックアップ」で保存したJSONをAndroidの「バックアップ」から読み込むと、その時点の所有リストを確認できます。読み込みは端末内データを置き換えます。スマートフォン側に独自の登録データがある場合は、先にバックアップしてください。外出先での確認は取り込んだ時点のデータに限られます。</p></section></div><div id="register" class="hidden"><section><h2 id="formTitle">作品を登録</h2><p class="muted">まずは基本情報だけで保存できます。BOXの各ディスクの曲目は後から追加・修正できます。</p><div class="grid"><div><label>メディア形式</label><select id="mediaType"><option value="CD">CD</option><option value="DVD">DVD</option><option value="Blu-ray">Blu-ray</option></select></div><div><label>登録種別</label><select id="kind"><option value="single">通常盤・複数枚組</option><option value="box">BOXセット</option></select></div><div><label>枚数</label><input id="discNumber" type="number" min="1" max="500" value="1"></div></div><label>アルバム・BOX名 *</label><input id="title" placeholder="例：Mozart Live 1978"><div class="grid"><div><label>作曲家（複数は「／」区切り）</label><input id="composer" placeholder="例：ブルックナー"></div><div><label>主な指揮者</label><input id="conductor" placeholder="例：ジュリーニ"></div><div><label>主な演奏団体・出演者</label><input id="ensemble" placeholder="例：ウィーン・フィル"></div><div><label>レーベル</label><input id="label" placeholder="例：Philips"></div><div><label>規格番号</label><input id="catno" placeholder="例：PHCP-1234"></div><div><label>バーコード</label><input id="barcode" inputmode="numeric" placeholder="EAN / UPC"></div><div><label>発売年</label><input id="year" placeholder="例：1998"></div><div><label>収録時間（映像作品・任意）</label><input id="duration" placeholder="例：145分"></div><div><label>購入価格（円）</label><input id="price" type="number" min="0" placeholder="任意"></div></div><div class="notice"><b>かんたん登録：</b>アルバム名だけでも保存できます。規格番号を入力したら「規格番号から探す」で候補を検索できます。BOXは収録曲を後日追加できます。</div><details id="videoExtra"><summary>映像作品の追加情報（DVD・Blu-ray）</summary><div class="grid"><div><label>演出家・映像監督</label><input id="director" placeholder="例：フランコ・ゼッフィレッリ"></div><div><label>出演者・配役</label><textarea id="cast" placeholder="例：歌手名（役名）"></textarea></div><div><label>劇場・会場</label><input id="venue" placeholder="例：バイロイト祝祭劇場"></div><div><label>映像・音声仕様</label><input id="avSpecs" placeholder="例：16:9 / PCM Stereo / DTS-HD"></div></div></details><h3>ジャケット写真</h3><p class="subtle">一覧の「画像を探す」でCover Art Archiveを検索できます。手持ちの写真は上書き確認なしに変更しません。</p><div class="grid"><div><label>表ジャケット</label><input id="front" type="file" accept="image/*" capture="environment"></div><div><label>裏ジャケット・曲目表</label><input id="back" type="file" accept="image/*" capture="environment"></div></div><div class="imagebox" id="previews"></div><p class="subtle">画像は端末内で縮小保存します。写真は保存できますが、画像からの文字の自動読取りは未対応です。棚写真の一括認識は今後の開発対象です。</p><label>メモ・感想</label><textarea id="notes" placeholder="音質、演奏評、購入店など"></textarea><h3>登録用JSONを一括追加（v1.6）</h3><p class="notice">ChatGPT等で作成した登録用JSONを選択し、内容を確認してからコレクションに追加します。<b>既存の登録データは置き換えません。</b> 同じ規格番号・バーコードの候補は確認できます。読み込み前にJSONバックアップを推奨します。</p><label for="addRecordsJSON">登録用JSONファイル</label><input id="addRecordsJSON" type="file" accept=".json,application/json"><div id="addRecordsPreview" class="subtle" role="status">ファイルを選択すると追加候補を表示します。</div><div class="actions"><button type="button" id="addRecordsCommit" class="primary" disabled>確認した作品を追加</button><button type="button" id="addRecordsCancel">選択を取り消す</button></div><h3>収録内容（任意）</h3><p class="notice">BOX編集：ディスクを切り替えても入力内容を保持します。最後に「保存する」を押すと、すべてのディスクの変更をまとめて保存します。</p><label>収録先ディスク</label><select id="trackDisc"><option value="1">Disc 1</option></select><p class="subtle">1行に1曲・1録音を入力してください。例：ベートーヴェン | 交響曲第5番 | クライバー | ウィーン・フィル | 1974</p><div id="discProgress" class="subtle" aria-live="polite"></div><div class="actions"><button type="button" id="prevDisc">← 前のDisc</button><button type="button" id="nextDisc" class="primary">次のDisc →</button><button type="button" id="saveDraft">入力途中を一時保存</button><button type="button" id="restoreDraft">一時保存から復元</button></div><p class="subtle">一時保存はこの端末・このブラウザ内のみです。正式な「保存する」も随時利用してください。</p><textarea id="manualTracks" rows="7" placeholder="作曲家 | 曲名 | 指揮者 | 演奏団体 | 録音年"></textarea><details open><summary>作品・楽章を分けて登録（作品・楽章の階層登録）</summary><p class="subtle">作品ごとに1行、その下の楽章は「- 」で始めます。作品行は「作品名 | 作曲家 | 指揮者 | 演奏団体 | 録音年」の順です。作品が複数のディスクにまたがる場合は、それぞれのDiscに同じ作品名を入力できます。</p><textarea id="structuredWorks" rows="8" placeholder="交響曲第8番 ハ短調 | ブルックナー | ジュリーニ | ウィーン・フィル | 1984&#10;- 第1楽章 Allegro moderato&#10;- 第2楽章 Scherzo&#10;交響曲第9番 | ベートーヴェン&#10;- 第1楽章 Allegro ma non troppo"></textarea><p class="subtle">従来の「収録内容」とは別に保存します。既存の曲目は自動変換・削除されません。ディスク切替時にも入力を保持します。</p></details><details id="bulkBox"><summary>BOX全体の曲目を一括入力（v1.5）</summary><p class="notice">「Disc 1」の行でディスクを区切り、各行に「作曲家 | 曲名 | 指揮者 | 演奏団体 | 録音年」を入力します。作品・楽章は「作品: 作品名 | 作曲家 | 指揮者 | 演奏団体 | 録音年」の下に「- 第1楽章」のように記入します。</p><textarea id="bulkText" rows="12" placeholder="Disc 1&#10;ブルックナー | 交響曲第8番 | ジュリーニ | ウィーン・フィル | 1984&#10;Disc 2&#10;作品: 交響曲第5番 | ベートーヴェン | クライバー | ウィーン・フィル | 1974&#10;- 第1楽章 Allegro con brio"></textarea><div class="actions"><button type="button" id="bulkApply" class="primary">一括入力を各Discへ反映</button><button type="button" id="bulkExport">現在の入力を一括欄に表示</button></div><p id="bulkResult" class="subtle" aria-live="polite"></p></details><div class="actions"><button class="primary" id="save">保存する</button><button id="clear">入力をクリア</button><button id="lookupFromForm">規格番号から探す</button><button id="saveNext">保存して次のCDを登録</button></div></section></div><div id="lookup" class="hidden"><section><h2>CD・映像作品を探す（国内盤・海外盤）</h2><p class="muted">国内盤・海外盤ともMusicBrainzで検索し、一部の確認済みデータを補完します。候補を選択すると登録できます。</p><div class="grid"><div><label>検索方法</label><select id="lookupType"><option value="catno">規格番号</option><option value="barcode">バーコード</option><option value="release">アルバム名</option></select></div><div><label>検索文字</label><input id="lookupValue" placeholder="例：478 1234"></div></div><div class="actions"><button class="primary" id="search">検索する</button><button id="scan">カメラでバーコードを読む（対応端末）</button></div><p class="notice">国内盤の補完データは現在テストDVD1点のみです。海外盤もMusicBrainzで検索できます。その他はMusicBrainzで検索します。オンライン検索にはネット接続が必要です。ローカルファイルで通信が制限される場合やデータが見つからない場合は手動登録をご利用ください。</p><div id="results"></div></section></div><div id="backup" class="hidden"><section><h2>バックアップとデータ移行</h2><p>JSON形式で全データを保存・復元できます。CSVはExcelで開ける一覧です。</p><div class="actions"><button id="exportJSON" class="primary">JSONバックアップを保存</button><button id="exportCSV">CSV一覧を書き出す</button></div><h3>Googleドライブで端末間のデータを移す（手動同期）</h3>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Classical Library v1.6.1 AV</title><meta name="theme-color" content="#182b45"><meta name="description" content="クラシックCD・DVD・Blu-rayの所有盤管理"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><style>:root{font-family:system-ui,'Yu Gothic',sans-serif;color:#202a38;background:#f3f5f8}*{box-sizing:border-box}body{margin:0}header{background:#182b45;color:white;padding:22px max(18px,calc((100% - 1100px)/2))}header h1{margin:0;font-size:23px}header small{color:#c6d4e4}main{max-width:1100px;margin:auto;padding:20px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}button,.btn{cursor:pointer;border:1px solid #cad2dd;background:white;color:#23364c;padding:10px 14px;border-radius:9px;font-size:14px}button.primary{background:#225d99;color:white;border-color:#225d99}button:disabled{opacity:.5;cursor:wait}.tab.active{background:#225d99;color:white}section{background:white;padding:20px;border:1px solid #dce2e9;border-radius:14px;margin-bottom:15px}h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:14px 0 9px}.muted,small{color:#657386}label{display:block;font-size:13px;font-weight:650;margin:10px 0 4px}input,select,textarea{width:100%;border:1px solid #bfc9d5;border-radius:8px;padding:10px;font:inherit;background:white}textarea{min-height:72px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}.card{border:1px solid #dce2e9;border-radius:10px;padding:12px;margin:10px 0}.result{cursor:pointer}.result:hover{background:#f1f6fc}.pill{display:inline-block;background:#eaf1f9;border-radius:20px;padding:3px 8px;font-size:12px}.cover{width:100px;height:100px;object-fit:contain;background:#edf0f3;border-radius:8px}.item{display:flex;gap:12px;align-items:flex-start}.item .content{flex:1;min-width:0}.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{padding:12px;background:#eef3f8;border-radius:9px;min-width:130px}.stat strong{display:block;font-size:23px}.notice{background:#fff8e8;padding:12px;border-radius:9px;font-size:13px}.disc{border-left:3px solid #8faaca;padding-left:12px;margin:12px 0}.work{margin:9px 0;padding:8px;background:#f2f6fa;border-radius:7px}.movement{margin-left:15px;padding-top:3px;font-size:13px}.track{padding:4px 0;border-bottom:1px solid #edf0f4;font-size:13px}.danger{color:#a42c34}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar input{flex:1;min-width:170px}#message{margin:10px 0;color:#225d99;font-weight:600}.imagebox{display:flex;gap:12px;flex-wrap:wrap}.imagebox img{width:110px;height:110px;object-fit:contain;background:#eee}.subtle{font-size:12px;color:#657386}details{margin-top:12px}summary{cursor:pointer;font-weight:600}@media(max-width:650px){main{padding:12px}section{padding:14px}.grid,.three{grid-template-columns:1fr}header{padding:18px}.cover{width:76px;height:76px}} .work-toggle{display:block;width:100%;text-align:left;background:transparent;border:0;padding:0;color:inherit;font-weight:700}.work-toggle:hover{text-decoration:underline}.work-toggle:focus-visible{outline:2px solid #225d99}.work .movement-list[hidden]{display:none}.work .movement-list{margin-top:5px}.work .work-heading{display:flex;gap:6px;align-items:center}.work .chevron{font-size:12px;color:#53647b}.work .work-meta{font-size:12px;color:#657386}.work .movement{line-height:1.5}.work{margin:9px 0;padding:9px;background:#f2f6fa;border-radius:7px} .owner-result{border:1px solid #dce2e9;border-radius:10px;padding:12px;margin:10px 0}.owner-result strong{display:block}.owner-status{font-weight:700;color:#225d99}.owner-status.exact{color:#187044}.owner-meta{font-size:13px;color:#53647b;margin-top:4px}.owner-empty{padding:12px;background:#fff8e8;border-radius:8px}.owner-search{position:sticky;top:0;background:white;padding:6px 0;z-index:2}@media(max-width:650px){header h1{font-size:20px}button,.btn{min-height:43px}nav button{flex:1 1 auto} .owner-result{padding:14px}input,select{font-size:16px} .stats{gap:6px}.stat{min-width:100px;padding:9px}} </style></head><body><header><h1>♫ My Classical Library <small>v1.6.1 AV</small></h1><small>クラシックCD・DVD・Blu-ray・BOX・録音／映像コレクション管理</small></header><main><nav><button class="tab active" data-tab="library">コレクション</button><button class="tab" data-tab="owner">所有確認</button><button class="tab" data-tab="register">新規登録</button><button class="tab" data-tab="lookup">規格番号検索</button><button class="tab" data-tab="backup">バックアップ</button></nav><div id="message" role="status"></div><div id="library"><section><h2>所有コレクション</h2><div class="stats"><div class="stat"><strong id="albumCount">0</strong>CD・映像作品・BOX</div><div class="stat"><strong id="discCount">0</strong>ディスク合計</div><div class="stat"><strong id="workCount">0</strong>収録トラック</div></div><label>コレクションを検索</label><div class="grid"><div><label>メディア別</label><select id="mediaFilter"><option value="">すべて</option><option>CD</option><option>SACD</option><option>DVD</option><option>Blu-ray</option></select></div><div><label>検索</label><input id="filter" placeholder="曲名・指揮者・作曲家・出演者・演出家・レーベル・規格番号"></div></div><div class="actions"><button id="fillComposers">既存データの作曲家を補完（確認付き）</button></div><p class="subtle">作曲家・指揮者・作品名で絞り込めます。自動補完は候補が明確な場合のみ実施し、既存の入力を上書きしません。</p><div class="actions"><button id="hierarchyToggle">作品・楽章表示：ON</button><button id="expandAllWorks">全楽章を表示</button><button id="collapseAllWorks">全楽章を閉じる</button></div><div id="items"></div></section></div><div id="owner" class="hidden"><section><h2>外出先で所有盤を確認</h2><p class="notice">v1.5：HTTPSのWebサイトとして設置するとホーム画面への追加・オフライン起動ができます。所有データは端末ごとに保存されます。バックアップ画面からGoogleドライブで手動同期できます。</p><p class="muted">規格番号・バーコード・作曲家・作品・指揮者などから所有盤を探します。検索対象は、この端末に保存または読み込んだデータです。</p><div class="owner-search"><label for="ownerQuery">CDの背表紙や商品情報を入力</label><input id="ownerQuery" autocomplete="off" placeholder="例：415 124-2 / ブルックナー 8 / ジュリーニ"><div class="actions"><button id="ownerClear">検索を消す</button><button id="ownerBackup">JSONを読み込む</button></div></div><p id="ownerCount" class="subtle"></p><div id="ownerResults" aria-live="polite"></div><p class="notice">重要：この版には端末間の自動同期機能はありません。バックアップ画面からGoogleドライブで手動同期できます。Windowsの「バックアップ」で保存したJSONをAndroidの「バックアップ」から読み込むと、その時点の所有リストを確認できます。読み込みは端末内データを置き換えます。スマートフォン側に独自の登録データがある場合は、先にバックアップしてください。外出先での確認は取り込んだ時点のデータに限られます。</p></section></div><div id="register" class="hidden"><section><h2 id="formTitle">作品を登録</h2><p class="muted">まずは基本情報だけで保存できます。BOXの各ディスクの曲目は後から追加・修正できます。</p><div class="grid"><div><label>メディア形式</label><select id="mediaType"><option value="CD">CD</option><option value="SACD">SACD</option><option value="DVD">DVD</option><option value="Blu-ray">Blu-ray</option></select></div><div><label>登録種別</label><select id="kind"><option value="single">通常盤・複数枚組</option><option value="box">BOXセット</option></select></div><div><label>枚数</label><input id="discNumber" type="number" min="1" max="500" value="1"></div></div><label>アルバム・BOX名 *</label><input id="title" placeholder="例：Mozart Live 1978"><div class="grid"><div><label>作曲家（複数は「／」区切り）</label><input id="composer" placeholder="例：ブルックナー"></div><div><label>主な指揮者</label><input id="conductor" placeholder="例：ジュリーニ"></div><div><label>主な演奏団体・出演者</label><input id="ensemble" placeholder="例：ウィーン・フィル"></div><div><label>レーベル</label><input id="label" placeholder="例：Philips"></div><div><label>規格番号</label><input id="catno" placeholder="例：PHCP-1234"></div><div><label>バーコード</label><input id="barcode" inputmode="numeric" placeholder="EAN / UPC"></div><div><label>発売年</label><input id="year" placeholder="例：1998"></div><div><label>収録時間（映像作品・任意）</label><input id="duration" placeholder="例：145分"></div><div><label>購入価格（円）</label><input id="price" type="number" min="0" placeholder="任意"></div></div><div class="notice"><b>かんたん登録：</b>アルバム名だけでも保存できます。規格番号を入力したら「規格番号から探す」で候補を検索できます。BOXは収録曲を後日追加できます。</div><details id="videoExtra"><summary>映像作品の追加情報（DVD・Blu-ray）</summary><div class="grid"><div><label>演出家・映像監督</label><input id="director" placeholder="例：フランコ・ゼッフィレッリ"></div><div><label>出演者・配役</label><textarea id="cast" placeholder="例：歌手名（役名）"></textarea></div><div><label>劇場・会場</label><input id="venue" placeholder="例：バイロイト祝祭劇場"></div><div><label>映像・音声仕様</label><input id="avSpecs" placeholder="例：16:9 / PCM Stereo / DTS-HD"></div></div></details><h3>ジャケット写真</h3><p class="subtle">一覧の「画像を探す」でCover Art Archiveを検索できます。手持ちの写真は上書き確認なしに変更しません。</p><div class="grid"><div><label>表ジャケット</label><input id="front" type="file" accept="image/*" capture="environment"></div><div><label>裏ジャケット・曲目表</label><input id="back" type="file" accept="image/*" capture="environment"></div></div><div class="imagebox" id="previews"></div><p class="subtle">画像は端末内で縮小保存します。写真は保存できますが、画像からの文字の自動読取りは未対応です。棚写真の一括認識は今後の開発対象です。</p><label>メモ・感想</label><textarea id="notes" placeholder="音質、演奏評、購入店など"></textarea><h3>登録用JSONを一括追加（v1.6）</h3><p class="notice">ChatGPT等で作成した登録用JSONを選択し、内容を確認してからコレクションに追加します。<b>既存の登録データは置き換えません。</b> 同じ規格番号・バーコードの候補は確認できます。読み込み前にJSONバックアップを推奨します。</p><label for="addRecordsJSON">登録用JSONファイル</label><input id="addRecordsJSON" type="file" accept=".json,application/json"><div id="addRecordsPreview" class="subtle" role="status">ファイルを選択すると追加候補を表示します。</div><div class="actions"><button type="button" id="addRecordsCommit" class="primary" disabled>確認した作品を追加</button><button type="button" id="addRecordsCancel">選択を取り消す</button></div><h3>収録内容（任意）</h3><p class="notice">BOX編集：ディスクを切り替えても入力内容を保持します。最後に「保存する」を押すと、すべてのディスクの変更をまとめて保存します。</p><label>収録先ディスク</label><select id="trackDisc"><option value="1">Disc 1</option></select><p class="subtle">1行に1曲・1録音を入力してください。例：ベートーヴェン | 交響曲第5番 | クライバー | ウィーン・フィル | 1974</p><div id="discProgress" class="subtle" aria-live="polite"></div><div class="actions"><button type="button" id="prevDisc">← 前のDisc</button><button type="button" id="nextDisc" class="primary">次のDisc →</button><button type="button" id="saveDraft">入力途中を一時保存</button><button type="button" id="restoreDraft">一時保存から復元</button></div><p class="subtle">一時保存はこの端末・このブラウザ内のみです。正式な「保存する」も随時利用してください。</p><textarea id="manualTracks" rows="7" placeholder="作曲家 | 曲名 | 指揮者 | 演奏団体 | 録音年 | トラック番号（任意）"></textarea><details open><summary>作品・楽章を分けて登録（作品・楽章の階層登録）</summary><p class="subtle">作品ごとに1行、その下の楽章は「- 」で始めます。作品行は「作品名 | 作曲家 | 指揮者 | 演奏団体 | 録音年」の順です。作品が複数のディスクにまたがる場合は、それぞれのDiscに同じ作品名を入力できます。</p><textarea id="structuredWorks" rows="8" placeholder="交響曲第8番 ハ短調 | ブルックナー | ジュリーニ | ウィーン・フィル | 1984&#10;- 第1楽章 Allegro moderato&#10;- 第2楽章 Scherzo&#10;交響曲第9番 | ベートーヴェン&#10;- 第1楽章 Allegro ma non troppo"></textarea><p class="subtle">従来の「収録内容」とは別に保存します。既存の曲目は自動変換・削除されません。ディスク切替時にも入力を保持します。</p></details><details id="bulkBox"><summary>BOX全体の曲目を一括入力（v1.5）</summary><p class="notice">「Disc 1」の行でディスクを区切り、各行に「作曲家 | 曲名 | 指揮者 | 演奏団体 | 録音年」を入力します。作品・楽章は「作品: 作品名 | 作曲家 | 指揮者 | 演奏団体 | 録音年」の下に「- 第1楽章」のように記入します。</p><textarea id="bulkText" rows="12" placeholder="Disc 1&#10;ブルックナー | 交響曲第8番 | ジュリーニ | ウィーン・フィル | 1984&#10;Disc 2&#10;作品: 交響曲第5番 | ベートーヴェン | クライバー | ウィーン・フィル | 1974&#10;- 第1楽章 Allegro con brio"></textarea><div class="actions"><button type="button" id="bulkApply" class="primary">一括入力を各Discへ反映</button><button type="button" id="bulkExport">現在の入力を一括欄に表示</button></div><p id="bulkResult" class="subtle" aria-live="polite"></p></details><div class="actions"><button class="primary" id="save">保存する</button><button id="clear">入力をクリア</button><button id="lookupFromForm">規格番号から探す</button><button id="saveNext">保存して次のCDを登録</button></div></section></div><div id="lookup" class="hidden"><section><h2>CD・映像作品を探す（国内盤・海外盤）</h2><p class="muted">国内盤・海外盤ともMusicBrainzで検索し、一部の確認済みデータを補完します。候補を選択すると登録できます。</p><div class="grid"><div><label>検索方法</label><select id="lookupType"><option value="catno">規格番号</option><option value="barcode">バーコード</option><option value="release">アルバム名</option></select></div><div><label>検索文字</label><input id="lookupValue" placeholder="例：478 1234"></div></div><div class="actions"><button class="primary" id="search">検索する</button><button id="scan">カメラでバーコードを読む（対応端末）</button></div><p class="notice">国内盤の補完データは現在テストDVD1点のみです。海外盤もMusicBrainzで検索できます。その他はMusicBrainzで検索します。オンライン検索にはネット接続が必要です。ローカルファイルで通信が制限される場合やデータが見つからない場合は手動登録をご利用ください。</p><div id="results"></div></section></div><div id="backup" class="hidden"><section><h2>バックアップとデータ移行</h2><p>JSON形式で全データを保存・復元できます。CSVはExcelで開ける一覧です。</p><div class="actions"><button id="exportJSON" class="primary">JSONバックアップを保存</button><button id="exportCSV">CSV一覧を書き出す</button></div><h3>Googleドライブで端末間のデータを移す（手動同期）</h3>
 <p class="notice">WindowsとAndroidで同じGoogleアカウントにログインして使用します。「ドライブに保存」した後、別の端末で「ドライブから読み込む」を押してください。<b>自動同期ではありません。</b> 読み込みは端末内のコレクションを置き換えます。必ず最新データのある端末から保存してください。</p>
 <label for="oauthClientId">Google OAuth ウェブクライアントID</label><input id="oauthClientId" placeholder="数字-英数字.apps.googleusercontent.com" autocomplete="off" spellcheck="false"><p class="subtle">Google Cloudで作成した「クライアント ID」を貼り付けます。クライアントシークレットは入力しないでください。IDはこのブラウザにだけ保存します。</p>
 <div class="actions"><button id="googleConnect" class="primary">Googleアカウントに接続</button><button id="googleDisconnect">接続を解除</button></div>
@@ -14,8 +14,12 @@ function parseWorks(text){let out=[],current=null;for(const raw of String(text||
 function duplicateWork(t,w){let a=normalize(t.title||'').replace(/[\s・.．:：\-－「」『』]/g,'');let b=normalize(w.title||'').replace(/[\s・.．:：\-－「」『』]/g,'');if(!a||!b||a!==b)return false;let c=normalize(t.composer||'').replace(/[\s・.．]/g,'');let d=normalize(w.composer||'').replace(/[\s・.．]/g,'');return !c||!d||c===d||c.includes(d)||d.includes(c)}
 function workMarkup(d){let structured=d.works||[];let manual=trackHierarchy((d.tracks||[]).filter(t=>!structured.some(w=>duplicateWork(t,w))));let all=[...structured,...manual];return all.map((w,i)=>{let id='work-'+String(d.number)+'-'+String(i);let has=(w.movements||[]).length>0;return `<div class="work"><div class="work-heading">${has?`<button type="button" class="work-toggle" data-work-toggle="1" aria-expanded="${expandMovements}" title="楽章を開閉"><span class="chevron">${expandMovements?'▼':'▶'}</span> ${esc(w.composer)} ${esc(w.title)} <span class="subtle">(${w.movements.length}楽章)</span></button>`:`<strong>${esc(w.composer)} ${esc(w.title)}</strong>`}</div><div class="work-meta">${esc(w.conductor)} ${esc(w.ensemble)} ${esc(w.date)}</div>${has?`<div class="movement-list" ${expandMovements?'':'hidden'}>${w.movements.map(m=>`<div class="movement">↳ ${esc(m)}</div>`).join('')}</div>`:''}</div>`}).join('')}
 function boxComposerSummary(r){let c=(r.composer||composerOf(r)||'').split(/[／/,、]+/).map(x=>x.trim()).filter(Boolean);if(r.kind==='box'&&c.length>3)return c.slice(0,3).join('／')+' ほか（'+c.length+'名）';return c.join('／')||'作曲家未設定'}
-function render(){let term=normalize($('filter').value);$('albumCount').textContent=records.length;$('discCount').textContent=records.reduce((a,r)=>a+(r.discs?.length||0),0);$('workCount').textContent=records.reduce((a,r)=>a+(r.discs||[]).reduce((b,d)=>b+((d.tracks?.length||0)+(d.works?.length||0)),0),0);let arr=records.filter(r=>normalize(JSON.stringify(r)).includes(term)&&(!$('mediaFilter').value||(r.mediaType||'CD')===$('mediaFilter').value));$('items').innerHTML=arr.length?arr.map(r=>`<div class="card item"><img class="cover" src="${esc(r.front||'')}" alt="ジャケット"><div class="content"><b>${esc(r.title)}</b> <span class="pill">${r.kind==='box'?'BOX':(r.mediaType||'CD')}・${r.discs?.length||0}枚</span> <span class="subtle">曲目登録 ${((r.discs||[]).filter(d=>((d.tracks||[]).length||(d.works||[]).length))).length}/${r.discs?.length||0}枚</span><div class="muted"><b>${esc(boxComposerSummary(r))}</b> ${esc(r.conductor||'')} ${esc(r.ensemble||'')}</div><div class="muted">${esc(r.label)} ${esc(r.catno)} ${esc(r.year)}</div><div class="subtle">${esc(r.director||'')} ${esc(r.cast||'')} ${esc(r.venue||'')} ${esc(r.notes)}</div><div class="actions"><button data-act="view" data-id="${esc(r.id)}">収録曲を見る</button><button data-act="cover" data-id="${esc(r.id)}">画像を探す</button><button data-act="edit" data-id="${esc(r.id)}">編集</button><button data-act="delete" data-id="${esc(r.id)}">削除</button></div><div id="detail-${esc(r.id)}"></div></div></div>`).join(''):'<p class="muted">該当するCDはありません。「新規登録」から始めてください。</p>'}function reset(){editing=null;discDraft={};workDraft={};lastDisc=1;photos={front:'',back:''};for(let id of ['title','label','catno','barcode','year','duration','price','notes','manualTracks','structuredWorks','composer','conductor','ensemble','director','cast','venue','avSpecs'])$(id).value='';$('discNumber').value=1;$('kind').value='single';$('mediaType').value='CD';syncDiscOptions();$('front').value='';$('back').value='';$('previews').innerHTML='';$('formTitle').textContent='作品を登録'}$('clear').onclick=reset;$('filter').oninput=render;$('mediaFilter').onchange=render;function parseManual(t){return t.split('\n').filter(s=>s.trim()).map(s=>{let p=s.split('|').map(x=>x.trim());return {title:p[1]||p[0]||'',composer:p.length>1?p[0]:'',conductor:p[2]||'',ensemble:p[3]||'',date:p[4]||''}})}function fillManual(r){return(r.discs||[]).flatMap(d=>(d.tracks||[]).map(t=>[t.composer||'',t.title||'',t.conductor||'',t.ensemble||'',t.date||''].join(' | '))).join('\n')}function loadRecord(r){reset();editing=r.id;for(let id of ['title','label','catno','barcode','year','duration','price','notes','composer','conductor','ensemble','director','cast','venue','avSpecs'])$(id).value=r[id]??'';if(!r.composer)$('composer').value=composerOf(r);$('kind').value=r.kind;$('mediaType').value=r.mediaType||'CD';$('discNumber').value=r.discs.length;syncDiscOptions();photos={front:r.front||'',back:r.back||''};preview();discDraft={};workDraft={};(r.discs||[]).forEach(d=>{discDraft[d.number]=tracksToText(d.tracks||[]);workDraft[d.number]=worksToText(d.works||[])});$('trackDisc').value='1';lastDisc=1;$('manualTracks').value=discDraft[1]||'';$('structuredWorks').value=workDraft[1]||'';updateDiscProgress();$('formTitle').textContent='CDを編集';show('register')}function preview(){$('previews').innerHTML=['front','back'].filter(k=>photos[k]).map(k=>`<div><img src="${photos[k]}" alt="${k}"><div class="subtle">${k==='front'?'表':'裏'}</div></div>`).join('')}function shrink(file){return new Promise((resolve,reject)=>{let reader=new FileReader();reader.onerror=reject;reader.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),scale=Math.min(1,850/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.68))};im.onerror=reject;im.src=reader.result};reader.readAsDataURL(file)})}for(const k of ['front','back'])$(k).onchange=async e=>{if(e.target.files[0]){try{photos[k]=await shrink(e.target.files[0]);preview()}catch{notify('画像を読み込めませんでした')}}};let lastDisc=1;
-function tracksToText(ts){return(ts||[]).map(t=>[t.composer||'',t.title||'',t.conductor||'',t.ensemble||'',t.date||''].join(' | ')).join('\n')}
+function render(){let term=normalize($('filter').value);$('albumCount').textContent=records.length;$('discCount').textContent=records.reduce((a,r)=>a+(r.discs?.length||0),0);$('workCount').textContent=records.reduce((a,r)=>a+(r.discs||[]).reduce((b,d)=>b+((d.tracks?.length||0)+(d.works?.length||0)),0),0);let arr=records.filter(r=>normalize(JSON.stringify(r)).includes(term)&&(!$('mediaFilter').value||(r.mediaType||'CD')===$('mediaFilter').value));$('items').innerHTML=arr.length?arr.map(r=>`<div class="card item"><img class="cover" src="${esc(r.front||'')}" alt="ジャケット"><div class="content"><b>${esc(r.title)}</b> <span class="pill">${r.kind==='box'?'BOX':(r.mediaType||'CD')}・${r.discs?.length||0}枚</span> <span class="subtle">曲目登録 ${((r.discs||[]).filter(d=>((d.tracks||[]).length||(d.works||[]).length))).length}/${r.discs?.length||0}枚</span><div class="muted"><b>${esc(boxComposerSummary(r))}</b> ${esc(r.conductor||'')} ${esc(r.ensemble||'')}</div><div class="muted">${esc(r.label)} ${esc(r.catno)} ${esc(r.year)}</div><div class="subtle">${esc(r.director||'')} ${esc(r.cast||'')} ${esc(r.venue||'')} ${esc(r.notes)}</div><div class="actions"><button data-act="view" data-id="${esc(r.id)}">収録曲を見る</button><button data-act="cover" data-id="${esc(r.id)}">画像を探す</button><button data-act="edit" data-id="${esc(r.id)}">編集</button><button data-act="delete" data-id="${esc(r.id)}">削除</button></div><div id="detail-${esc(r.id)}"></div></div></div>`).join(''):'<p class="muted">該当するCDはありません。「新規登録」から始めてください。</p>'}function reset(){editing=null;discDraft={};workDraft={};lastDisc=1;photos={front:'',back:''};for(let id of ['title','label','catno','barcode','year','duration','price','notes','manualTracks','structuredWorks','composer','conductor','ensemble','director','cast','venue','avSpecs'])$(id).value='';$('discNumber').value=1;$('kind').value='single';$('mediaType').value='CD';syncDiscOptions();$('front').value='';$('back').value='';$('previews').innerHTML='';$('formTitle').textContent='作品を登録'}$('clear').onclick=reset;$('filter').oninput=render;$('mediaFilter').onchange=render;function parseManual(t){return t.split('\n').filter(s=>s.trim()).map(s=>{let p=s.split('|').map(x=>x.trim());return {title:p[1]||p[0]||'',composer:p.length>1?p[0]:'',conductor:p[2]||'',ensemble:p[3]||'',date:p[4]||'',...(p[5]?{position:p[5]}:{})}})}function fillManual(r){return(r.discs||[]).flatMap(d=>(d.tracks||[]).map(t=>[t.composer||'',t.title||'',t.conductor||'',t.ensemble||'',t.date||''].join(' | '))).join('\n')}function loadRecord(r){reset();editing=r.id;for(let id of ['title','label','catno','barcode','year','duration','price','notes','composer','conductor','ensemble','director','cast','venue','avSpecs'])$(id).value=r[id]??'';if(!r.composer)$('composer').value=composerOf(r);$('kind').value=r.kind;$('mediaType').value=r.mediaType||'CD';$('discNumber').value=r.discs.length;syncDiscOptions();photos={front:r.front||'',back:r.back||''};preview();discDraft={};workDraft={};(r.discs||[]).forEach(d=>{discDraft[d.number]=tracksToText(d.tracks||[]);workDraft[d.number]=worksToText(d.works||[])});$('trackDisc').value='1';lastDisc=1;$('manualTracks').value=discDraft[1]||'';$('structuredWorks').value=workDraft[1]||'';updateDiscProgress();$('formTitle').textContent='CDを編集';show('register')}function preview(){$('previews').innerHTML=['front','back'].filter(k=>photos[k]).map(k=>`<div><img src="${photos[k]}" alt="${k}"><div class="subtle">${k==='front'?'表':'裏'}</div></div>`).join('')}function shrink(file){return new Promise((resolve,reject)=>{let reader=new FileReader();reader.onerror=reject;reader.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),scale=Math.min(1,850/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.68))};im.onerror=reject;im.src=reader.result};reader.readAsDataURL(file)})}for(const k of ['front','back'])$(k).onchange=async e=>{if(e.target.files[0]){try{photos[k]=await shrink(e.target.files[0]);preview()}catch{notify('画像を読み込めませんでした')}}};let lastDisc=1;
+function tracksToText(ts){return(ts||[]).map(t=>{
+ const fields=[t.composer||'',t.title||'',t.conductor||'',t.ensemble||'',t.date||''];
+ if(t.position)fields.push(t.position);
+ return fields.join(' | ');
+}).join('\n')}
 function stashDisc(){if($('trackDisc').options.length)discDraft[lastDisc]=$('manualTracks').value;workDraft[lastDisc]=$('structuredWorks').value}
 function updateDiscProgress(){let n=Number($('discNumber').value)||1;let done=0,tracks=0;for(let i=1;i<=n;i++){let t=discDraft[i]||'';let w=workDraft[i]||'';if(t.trim()||w.trim()){done++;tracks+=t.split('\n').filter(x=>x.trim()).length+parseWorks(w).length}}$('discProgress').textContent='収録内容入力済み：'+done+' / '+n+'枚（'+tracks+'行）。空欄のディスクは未登録のまま保存できます。'}
 function syncDiscOptions(){let n=Math.min(500,Math.max(1,Number($('discNumber').value)||1));let select=$('trackDisc'),old=Math.min(n,Number(select.value)||1);select.innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">Disc ${i+1}</option>`).join('');select.value=String(old);lastDisc=old;updateDiscProgress()}
@@ -36,14 +40,14 @@ $('manualTracks').addEventListener('input',()=>{discDraft[lastDisc]=$('manualTra
 // v1.6: additive JSON import, separate from backup restore.
 let pendingAddRecords=[];
 function candidateDuplicate(r){return records.find(x=>(r.barcode&&x.barcode&&String(r.barcode).trim()===String(x.barcode).trim())||(r.catno&&x.catno&&normalize(r.catno).replace(/[\s-]/g,'')===normalize(x.catno).replace(/[\s-]/g,'')&&(!r.label||!x.label||normalize(r.label)===normalize(x.label))))}
-function validateAddRecord(r){if(!r||typeof r!=='object'||Array.isArray(r)||typeof r.title!=='string'||!r.title.trim()||!Array.isArray(r.discs)||r.discs.length<1||r.discs.length>500)throw Error('タイトルまたはディスク構成が不正です');return {...r,id:String(Date.now())+'-'+Math.random().toString(36).slice(2),title:r.title.trim(),mediaType:['CD','DVD','Blu-ray'].includes(r.mediaType)?r.mediaType:'CD',kind:r.kind==='box'?'box':'single',discs:r.discs.map((d,i)=>{if(!d||typeof d!=='object'||!Array.isArray(d.tracks||[])||!Array.isArray(d.works||[]))throw Error('Disc '+(i+1)+' の曲目形式が不正です');return {number:i+1,tracks:(d.tracks||[]).map(t=>({title:String(t.title||''),composer:String(t.composer||''),conductor:String(t.conductor||''),ensemble:String(t.ensemble||''),date:String(t.date||'')})),works:(d.works||[]).map(w=>({title:String(w.title||''),composer:String(w.composer||''),conductor:String(w.conductor||''),ensemble:String(w.ensemble||''),date:String(w.date||''),movements:Array.isArray(w.movements)?w.movements.map(String):[]}))}}),front:typeof r.front==='string'?r.front:'',back:typeof r.back==='string'?r.back:'',updated:new Date().toISOString()}}
+function validateAddRecord(r){if(!r||typeof r!=='object'||Array.isArray(r)||typeof r.title!=='string'||!r.title.trim()||!Array.isArray(r.discs)||r.discs.length<1||r.discs.length>500)throw Error('タイトルまたはディスク構成が不正です');return {...r,id:String(Date.now())+'-'+Math.random().toString(36).slice(2),title:r.title.trim(),mediaType:['CD','SACD','DVD','Blu-ray'].includes(r.mediaType)?r.mediaType:'CD',kind:r.kind==='box'?'box':'single',discs:r.discs.map((d,i)=>{if(!d||typeof d!=='object'||!Array.isArray(d.tracks||[])||!Array.isArray(d.works||[]))throw Error('Disc '+(i+1)+' の曲目形式が不正です');return {number:i+1,tracks:(d.tracks||[]).map(t=>({title:String(t.title||''),composer:String(t.composer||''),conductor:String(t.conductor||''),ensemble:String(t.ensemble||''),date:String(t.date||''),...(t.position?{position:String(t.position)}:{})})),works:(d.works||[]).map(w=>({title:String(w.title||''),composer:String(w.composer||''),conductor:String(w.conductor||''),ensemble:String(w.ensemble||''),date:String(w.date||''),movements:Array.isArray(w.movements)?w.movements.map(String):[]}))}}),front:typeof r.front==='string'?r.front:'',back:typeof r.back==='string'?r.back:'',updated:new Date().toISOString()}}
 function clearAddRecords(){pendingAddRecords=[];$('addRecordsJSON').value='';$('addRecordsPreview').textContent='ファイルを選択すると追加候補を表示します。';$('addRecordsCommit').disabled=true}
 $('addRecordsCancel').onclick=clearAddRecords;
 $('addRecordsJSON').onchange=async e=>{let file=e.target.files?.[0];if(!file)return;pendingAddRecords=[];$('addRecordsPreview').textContent='読み込み中…';$('addRecordsCommit').disabled=true;try{if(file.size>10*1024*1024)throw Error('ファイルが大きすぎます（10MBまで）');let data=JSON.parse(await file.text());let arr=Array.isArray(data)?data:Array.isArray(data.records)?data.records:[data];if(!arr.length||arr.length>500)throw Error('1〜500作品のJSONを選択してください');pendingAddRecords=arr.map(validateAddRecord);let duplicates=pendingAddRecords.filter(candidateDuplicate);let lines=pendingAddRecords.slice(0,30).map(r=>'・'+r.title+'（'+r.discs.length+'枚）'+(candidateDuplicate(r)?'【既存候補あり】':'')).join('\n');$('addRecordsPreview').textContent='追加候補 '+pendingAddRecords.length+'作品／既存候補 '+duplicates.length+'作品\n'+lines+(pendingAddRecords.length>30?'\n…ほか':'');$('addRecordsPreview').style.whiteSpace='pre-wrap';$('addRecordsCommit').disabled=false}catch(err){pendingAddRecords=[];$('addRecordsPreview').textContent='読み込み不可：'+err.message;$('addRecordsCommit').disabled=true}};
 $('addRecordsCommit').onclick=()=>{if(!pendingAddRecords.length)return;let duplicates=pendingAddRecords.filter(candidateDuplicate);let msg='新しい作品を'+pendingAddRecords.length+'件追加します。現在の'+records.length+'件は維持します。';if(duplicates.length)msg+='\n\n既存と規格番号・バーコードが重複する候補が'+duplicates.length+'件あります。重複候補は追加せずスキップします。';msg+='\n\n続けますか？';if(!confirm(msg))return;let unique=[],skipped=0;for(let r of pendingAddRecords){let collision=candidateDuplicate(r)||unique.some(x=>(r.barcode&&x.barcode&&r.barcode===x.barcode)||(r.catno&&x.catno&&normalize(r.catno).replace(/[\s-]/g,'')===normalize(x.catno).replace(/[\s-]/g,'')&&(!r.label||!x.label||normalize(r.label)===normalize(x.label))));if(collision){skipped++;continue}unique.push(r)}if(!unique.length){notify('追加対象がありません。重複候補は追加しませんでした。');return}let old=records;records=[...unique,...records];if(!persist()){records=old;return}clearAddRecords();render();show('library');notify(unique.length+'作品を追加しました（重複候補 '+skipped+'件はスキップ）。既存作品は維持されています。')};
 $('title').addEventListener('input',()=>{$('title').style.borderColor='';$('title').removeAttribute('aria-invalid')});let offlineDraft = false, offlineMediaConfirmed = false, offlineCountConfirmed = false;
 function saveRecord(next=false){
- if (offlineDraft && (!offlineMediaConfirmed || !$('mediaType').value || !offlineCountConfirmed)) {
+ if (offlineDraft && !$('mediaType').value) {
   return notify('媒体とディスク枚数を確認してから保存してください。');
  }
  if (offlineDraft) {
@@ -60,7 +64,7 @@ let title=$('title').value.trim();if(!title){show('register');$('title').focus()
  cur={title,composer:t.composer||'',conductor:t.conductor||'',ensemble:t.ensemble||'',date:t.date||'',movements:[]};out.push(cur)
  }return out
 }
-function details(r){return(r.discs||[]).map(d=>`<div class="disc"><b>Disc ${d.number}</b>${hierarchical?workMarkup(d):((d.works||[]).map(w=>`<div class="track">${esc(w.composer)} ${esc(w.title)}${(w.movements||[]).map(m=>`<div class="movement">↳ ${esc(m)}</div>`).join('')}</div>`).join('')+(d.tracks||[]).filter(t=>!(d.works||[]).some(w=>duplicateWork(t,w))).map((t,i)=>`<div class="track">${i+1}. ${esc(t.composer)} ${esc(t.title)} <span class="muted">${esc(t.conductor)} ${esc(t.ensemble)} ${esc(t.date)}</span></div>`).join(''))||'<p class="muted">収録曲未登録</p>'}</div>`).join('')+(r.back?`<details><summary>裏ジャケットを見る</summary><img style="max-width:100%" src="${r.back}" alt="裏ジャケット"></details>`:'')}
+function details(r){return(r.discs||[]).map(d=>`<div class="disc"><b>Disc ${d.number}</b>${hierarchical?workMarkup(d):((d.works||[]).map(w=>`<div class="track">${esc(w.composer)} ${esc(w.title)}${(w.movements||[]).map(m=>`<div class="movement">↳ ${esc(m)}</div>`).join('')}</div>`).join('')+(d.tracks||[]).filter(t=>!(d.works||[]).some(w=>duplicateWork(t,w))).map((t,i)=>`<div class="track">${t.position ? esc(t.position) : i+1}. ${esc(t.composer)} ${esc(t.title)} <span class="muted">${esc(t.conductor)} ${esc(t.ensemble)} ${esc(t.date)}</span></div>`).join(''))||'<p class="muted">収録曲未登録</p>'}</div>`).join('')+(r.back?`<details><summary>裏ジャケットを見る</summary><img style="max-width:100%" src="${r.back}" alt="裏ジャケット"></details>`:'')}
 $('hierarchyToggle').onclick=()=>{hierarchical=!hierarchical;$('hierarchyToggle').textContent='作品・楽章表示：'+(hierarchical?'ON':'OFF');render()};
 function refreshExpanded(){document.querySelectorAll('.movement-list').forEach(el=>el.hidden=!expandMovements);document.querySelectorAll('button[data-work-toggle]').forEach(el=>{el.setAttribute('aria-expanded',String(expandMovements));let arrow=el.querySelector('.chevron');if(arrow)arrow.textContent=expandMovements?'▼':'▶'})}
 $('expandAllWorks').onclick=()=>{expandMovements=true;refreshExpanded()};
@@ -261,14 +265,35 @@ syncDiscOptions();render();</script><script>(() => {
 
 
   const mediaSelect = $("mediaType");
-  const placeholder = new Option("媒体を選択", "");
-  placeholder.disabled = true;
-  mediaSelect.prepend(placeholder);
+  const mediaStatus = node("p", "媒体：CD（初期値）", $("register"));
+  mediaStatus.className = "subtle";
+  mediaSelect.after(mediaStatus);
+  const verifiedMedia = new Map([["NSDS13652", "DVD"]]);
+  const countStatus = node("p", "枚数：1（初期値）", $("register"));
+  countStatus.className = "subtle";
+  $("discNumber").after(countStatus);
+  function suggestMedia(catalog) {
+    const verified = verifiedMedia.get(numberKey(catalog));
+    return {format: verified || "CD", reason: verified ? "確認済みの規格番号" : "初期値"};
+  }
+  function showMedia(format, reason) {
+    mediaSelect.value = format;
+    mediaStatus.textContent = "媒体：" + format + "（" + reason + "）";
+  }
   mediaSelect.addEventListener("change", () => {
     offlineMediaConfirmed = Boolean(mediaSelect.value);
+    mediaStatus.textContent = "媒体：" + mediaSelect.value + "（手動設定）";
   });
   const discInput = $("discNumber");
-  discInput.addEventListener("input", () => { offlineCountConfirmed = Boolean(discInput.value); });
+  discInput.addEventListener("input", () => {
+    offlineCountConfirmed = Boolean(discInput.value);
+    countStatus.textContent = "枚数：" + discInput.value + "（手動設定）";
+  });
+  $("catno").addEventListener("input", () => {
+    if (editing !== null || offlineMediaConfirmed || mediaStatus.textContent.endsWith("（出典情報）")) return;
+    const {format, reason} = suggestMedia($("catno").value);
+    showMedia(format, reason);
+  });
   discInput.addEventListener("change", () => { offlineCountConfirmed = Boolean(discInput.value); });
 
   const offlineNote = node("p", "", $("register"));
@@ -280,6 +305,9 @@ syncDiscOptions();render();</script><script>(() => {
   const savedReset = reset;
   reset = function () {
     savedReset();
+    savedTrackSearch.classList.add("hidden");
+    showMedia("CD", "初期値");
+    countStatus.textContent = "枚数：1（初期値）";
     offlineDraft = offlineMediaConfirmed = offlineCountConfirmed = false;
     offlineNote.classList.add("hidden");
     undoButton.classList.add("hidden");
@@ -287,12 +315,37 @@ syncDiscOptions();render();</script><script>(() => {
   };
 
   $("clear").onclick = reset;
+  const savedLoadRecord = loadRecord;
+  loadRecord = function(record) {
+    savedLoadRecord(record);
+    savedTrackSearch.classList.remove("hidden");
+    mediaStatus.textContent = "媒体：" + mediaSelect.value + "（登録済み）";
+    countStatus.textContent = "枚数：" + discInput.value + "（登録済み）";
+  };
 
-  const offlineStart = message => {
+  const savedTrackSearch = button("規格番号で収録曲を探す", $("formTitle").parentElement, () => {
+    if (editing === null) return;
+    const catalog = $("catno").value.trim();
+    if (!catalog) {
+      $("catno").focus();
+      notify("この盤の規格番号を入力してください。");
+      return;
+    }
+    $("lookupType").value = "catno";
+    $("lookupValue").value = catalog;
+    show("lookup");
+    lookup(false, editing);
+  });
+  $("formTitle").after(savedTrackSearch);
+  savedTrackSearch.classList.add("hidden");
+
+  const offlineStart = (message, hasMedia = false) => {
     if (editing === null) {
       offlineDraft = true;
-      if (!offlineMediaConfirmed) mediaSelect.value = "";
-      if (!offlineCountConfirmed) discInput.value = "";
+      if (!offlineMediaConfirmed && !hasMedia) {
+        const {format, reason} = suggestMedia($("catno").value);
+        showMedia(format, reason);
+      }
       updateDiscProgress();
       offlineNote.textContent = message;
       offlineNote.classList.remove("hidden");
@@ -307,7 +360,8 @@ syncDiscOptions();render();</script><script>(() => {
       (!label || !record.label || normalize(record.label).trim() === normalize(label).trim()));
   }
 
-  function review(candidate, query) {
+  function review(candidate, query, targetId) {
+    const existing = targetId !== null;
     previewBox.replaceChildren();
     const panel = node("div", "", previewBox);
     panel.className = "card";
@@ -327,8 +381,10 @@ syncDiscOptions();render();</script><script>(() => {
     } catch {
       // The source may have no usable link.
     }
-    node("p", "確認した項目だけ選んでください。入力済みの項目はフォームに残ります。", panel);
-    const fields = [
+    node("p", existing
+      ? "お持ちの盤と出典を照合し、追記するディスクを選んでください。"
+      : "確認した項目だけ選んでください。入力済みの項目はフォームに残ります。", panel);
+    const fields = existing ? [] : [
       ["title", candidate.albumTitle], ["label", candidate.label],
       ["catno", candidate.returnedCatalogNumber || query],
       ["barcode", candidate.barcode],
@@ -345,11 +401,65 @@ syncDiscOptions();render();</script><script>(() => {
     if (candidate.credits.unclassified.length) {
       node("p", "役割未確認の人名 " + candidate.credits.unclassified.join(" ／ "), panel);
     }
-    const mediaCheck = candidate.mediaType && checkbox("媒体 " + candidate.mediaType, panel);
-    const countCheck = Number.isInteger(candidate.discCount) && candidate.discCount >= 1 && candidate.discCount <= 500
-      && checkbox("ディスク枚数 " + candidate.discCount, panel);
-    if (!countCheck && candidate.reportedDiscCount !== null) {
+    if (candidate.mediaType) node("p", "媒体 " + candidate.mediaType + (existing ? "（出典情報）" : "（出典情報・転記時に自動設定）"), panel);
+    if (Number.isInteger(candidate.discCount) && candidate.discCount > 0) {
+      node("p", "ディスク枚数 " + candidate.discCount + (existing ? "（出典情報）" : "（出典情報・転記時に自動設定）"), panel);
+    } else if (candidate.reportedDiscCount != null) {
       node("p", "試験結果の参考値 " + candidate.reportedDiscCount + "枚。媒体と枚数はフォームで確認してください。", panel);
+    }
+
+    let selectedDiscs = [];
+    const detailSection = node("details", "", panel);
+    node("summary", "ディスク別の収録曲を確認（任意）", detailSection);
+    node("p", "取り込むディスクだけ選択できます。転記後に曲名・トラック番号・楽章を修正できます。", detailSection);
+    const detailStatus = node("p", "", detailSection);
+    detailStatus.setAttribute("role", "status");
+    const discList = node("div", "", detailSection);
+    function showDiscs(discs) {
+      discList.replaceChildren();
+      selectedDiscs = [];
+      for (const detail of discs || []) {
+        const group = node("div", "", discList);
+        group.className = "card";
+        const check = checkbox("Disc " + detail.number + " の曲目を転記", group);
+        selectedDiscs.push({detail, check});
+        for (const work of detail.works || []) {
+          node("p", [work.title, work.composer].filter(Boolean).join(" ／ "), group);
+          for (const movement of work.movements || []) node("p", "↳ " + movement, group).className = "subtle";
+        }
+        for (const track of detail.tracks || []) {
+          node("p", [track.position, track.title, track.composer && "作曲 " + track.composer,
+            track.conductor && "指揮 " + track.conductor, track.ensemble && "演奏 " + track.ensemble]
+            .filter(Boolean).join(" ／ "), group);
+        }
+      }
+      detailStatus.textContent = selectedDiscs.length ? "" : "ディスクを特定できる曲目がありません。基本情報は登録できます。";
+    }
+    let detailsMedia = candidate.mediaType;
+    let detailsCount = candidate.discCount;
+    showDiscs(candidate.discs);
+    if (!selectedDiscs.length && ["Discogs", "MusicBrainz"].includes(candidate.source) && candidate.releaseId) {
+      button("出典から曲目を取得", detailSection, async event => {
+        const trigger = event.currentTarget;
+        trigger.disabled = true;
+        detailStatus.textContent = "曲目を取得しています…";
+        try {
+          const params = new URLSearchParams({source: candidate.source, id: candidate.releaseId});
+          const response = await fetch(serviceOrigin + "/api/release-details?" + params, {
+            headers: trialAccessKey ? {Authorization: "Bearer " + trialAccessKey} : {},
+            signal: AbortSignal.timeout(20000), cache: "no-store", redirect: "error", credentials: "omit"
+          });
+          if (!response.ok) throw Error("detail lookup failed");
+          const result = await response.json();
+          if (result.mediaType) detailsMedia = result.mediaType;
+          if (result.discCount) detailsCount = result.discCount;
+          showDiscs(result.discs);
+        } catch {
+          detailStatus.textContent = "曲目を取得できませんでした。基本情報の転記は続けられます。";
+        } finally {
+          trigger.disabled = false;
+        }
+      });
     }
 
     const selectedWorks = [];
@@ -381,16 +491,22 @@ syncDiscOptions();render();</script><script>(() => {
     status.setAttribute("role", "status");
     const actions = node("div", "", panel);
     actions.className = "actions";
-    button("選んだ項目を登録フォームへ（未保存）", actions, () => {
-      if (editing !== null) {
-        status.textContent = "登録済みの盤を編集中です。編集を終えてから転記してください。";
+    button(existing ? "選んだ曲目を編集中の盤へ（未保存）" : "選んだ項目を登録フォームへ（未保存）", actions, () => {
+      if (editing !== targetId || (existing && (!records.some(record => record.id === targetId)
+          || numberKey($("catno").value) !== numberKey(query)))) {
+        status.textContent = "追記先を確認してください。編集中の盤から曲目検索をやり直せます。";
         return;
       }
       const checkedFields = fields.filter(field => field.check.checked);
       const checkedWorks = selectedWorks.filter(row => row.check.checked);
-      const mediaToApply = mediaCheck?.checked && !offlineMediaConfirmed ? candidate.mediaType : null;
-      const countToApply = countCheck?.checked && !offlineCountConfirmed ? candidate.discCount : null;
-      if (!checkedFields.length && !checkedWorks.length && !mediaToApply && !countToApply) {
+      const checkedDiscs = selectedDiscs.filter(row => row.check.checked).map(row => row.detail);
+      const mediaToApply = !existing && !offlineMediaConfirmed && ["CD","SACD","DVD","Blu-ray"].includes(detailsMedia) ? detailsMedia : null;
+      stashDisc();
+      const wouldHideDraft = [discDraft, workDraft].some(draft =>
+        Object.keys(draft).some(number => Number(number) > detailsCount && String(draft[number]).trim()));
+      const countToApply = !existing && !offlineCountConfirmed && !wouldHideDraft && Number.isInteger(detailsCount) &&
+        detailsCount >= 1 && detailsCount <= 500 ? detailsCount : null;
+      if (!checkedFields.length && !checkedWorks.length && !checkedDiscs.length) {
         status.textContent = "転記する項目を選んでください。手入力だけでも登録できます。";
         return;
       }
@@ -400,7 +516,7 @@ syncDiscOptions();render();</script><script>(() => {
         fieldsToApply.find(field => field.id === id)?.value || "";
       const found = barcodeDuplicate(currentOrSelected("barcode") || candidate.barcode) ||
         duplicate(currentOrSelected("catno") || query, currentOrSelected("label") || candidate.label);
-      if (found) {
+      if (found && !existing) {
         status.textContent = "登録済み候補「" + found.title + "」があります。所有確認で照合してください。";
         return;
       }
@@ -414,24 +530,26 @@ syncDiscOptions();render();</script><script>(() => {
         status.textContent = "収録ディスク番号と作品名を確認してください。転記できない表記の作品は手入力できます。";
         return;
       }
-      if ((countToApply || offlineCountConfirmed) && works.some(work => work.number > (countToApply || Number(discInput.value)))) {
+      if ([...works, ...checkedDiscs].some(work => work.number > (countToApply || Number(discInput.value)))) {
         status.textContent = "指定したディスク番号が、入力済みの枚数を超えています。";
         return;
       }
-      if (!fieldsToApply.length && !works.length && !mediaToApply && !countToApply) {
+      if (!fieldsToApply.length && !works.length && !checkedDiscs.length && !mediaToApply && !countToApply) {
         status.textContent = "選んだ項目はすでに入力されています。登録フォームで確認できます。";
         return;
       }
 
       stashDisc();
       const originalWorks = new Map();
+      const originalTracks = new Map();
+      const previousMedia = [mediaSelect.value, mediaStatus.textContent];
+      const previousCount = [discInput.value, countStatus.textContent];
       if (mediaToApply) {
-        mediaSelect.value = mediaToApply;
-        offlineMediaConfirmed = true;
+        showMedia(mediaToApply, "出典情報");
       }
       if (countToApply) {
         discInput.value = String(countToApply);
-        offlineCountConfirmed = true;
+        countStatus.textContent = "枚数：" + countToApply + "（出典情報）";
         syncDiscOptions();
       }
       for (const field of fieldsToApply) $(field.id).value = field.value;
@@ -442,7 +560,52 @@ syncDiscOptions();render();</script><script>(() => {
           workDraft[number] = current ? current + "\n" + title : title;
         }
       }
+      const fieldText = value => String(value || "").trim().replace(/\|/g, "｜").replace(/[\r\n]+/g, " ");
+      for (const detail of checkedDiscs) {
+        const number = detail.number;
+        const trackText = discDraft[number] || "";
+        const workText = workDraft[number] || "";
+        const trackLines = new Set(trackText.split("\n").filter(Boolean));
+        const currentTracks = parseManual(trackText);
+        for (const track of detail.tracks || []) {
+          const position = fieldText(track.position);
+          const title = normalize(fieldText(track.title)).trim();
+          if (currentTracks.some(row => (position && row.position === position) ||
+              ((!position || !row.position) && normalize(row.title).trim() === title))) continue;
+          currentTracks.push({position, title});
+          trackLines.add([track.composer, track.title, track.conductor, track.ensemble, "", track.position].map(fieldText).join(" | "));
+        }
+        if (trackLines.size) {
+          originalTracks.set(number, trackText);
+          discDraft[number] = [...trackLines].join("\n");
+        }
+        const additions = [];
+        const existingWorks = parseWorks(workText);
+        for (const work of detail.works || []) {
+          const title = fieldText(work.title);
+          if (!title || /^[-－•・]/.test(title)) continue;
+          const prior = existingWorks.find(item => item.title === title);
+          const workLines = [title, work.composer, work.conductor, work.ensemble].map(fieldText).join(" | ");
+          const movements = (work.movements || []).map(value => "- " + fieldText(value));
+          if (!prior) additions.push([workLines, ...movements].join("\n"));
+          else if (!prior.movements.length && movements.length && !originalWorks.has(number)) {
+            originalWorks.set(number, workText);
+            const rows = workText.split("\n");
+            const index = rows.findIndex(line => line.split("|")[0].trim() === title);
+            if (index >= 0) {
+              rows.splice(index + 1, 0, ...movements);
+              workDraft[number] = rows.join("\n");
+            }
+          }
+        }
+        if (additions.length) {
+          if (!originalWorks.has(number)) originalWorks.set(number, workText);
+          workDraft[number] = [workDraft[number], ...additions].filter(Boolean).join("\n");
+        }
+      }
+      $("manualTracks").value = discDraft[lastDisc] || "";
       $("structuredWorks").value = workDraft[lastDisc] || "";
+      const appliedTracks = new Map([...originalTracks.keys()].map(number => [number, discDraft[number]]));
       const appliedWorks = new Map([...originalWorks.keys()].map(number => [number, workDraft[number]]));
       undoButton.classList.remove("hidden");
       undoButton.onclick = () => {
@@ -450,25 +613,38 @@ syncDiscOptions();render();</script><script>(() => {
         for (const {id, value} of fieldsToApply) {
           if ($(id).value === value) $(id).value = "";
         }
-        if (mediaToApply && mediaSelect.value === mediaToApply) {
-          mediaSelect.value = "";
-          offlineMediaConfirmed = false;
+        if (!offlineMediaConfirmed) {
+          mediaSelect.value = previousMedia[0];
+          mediaStatus.textContent = previousMedia[1];
+        }
+        for (const [number, original] of originalTracks) {
+          if (discDraft[number] === appliedTracks.get(number)) discDraft[number] = original;
         }
         for (const [number, original] of originalWorks) {
           if (workDraft[number] === appliedWorks.get(number)) workDraft[number] = original;
         }
-        if (countToApply && Number(discInput.value) === countToApply) {
-          discInput.value = "";
-          offlineCountConfirmed = false;
+        if (countToApply && !offlineCountConfirmed && Number(discInput.value) === countToApply &&
+            ![discDraft, workDraft].some(draft => Object.keys(draft).some(number =>
+              Number(number) > Number(previousCount[0]) && String(draft[number]).trim()))) {
+          discInput.value = previousCount[0];
+          countStatus.textContent = previousCount[1];
+          syncDiscOptions();
         }
+        $("manualTracks").value = discDraft[lastDisc] || "";
         $("structuredWorks").value = workDraft[lastDisc] || "";
         updateDiscProgress();
         undoButton.classList.add("hidden");
         undoButton.onclick = null;
         offlineNote.textContent = "転記を取り消しました。転記後に編集した欄はそのままです。";
       };
-      if (works.length && $("optionalTracks")) $("optionalTracks").open = true;
-      offlineStart("候補を転記しました。媒体・枚数と内容を確認してから保存してください。");
+      if ((works.length || checkedDiscs.length) && $("optionalTracks")) $("optionalTracks").open = true;
+      if (existing) {
+        offlineDraft = true;
+        offlineNote.textContent = "曲目を追記しました。内容を確認してから保存してください。";
+        offlineNote.classList.remove("hidden");
+        updateDiscProgress();
+      }
+      offlineStart("候補を転記しました。媒体・枚数と内容を確認してから保存してください。", Boolean(mediaToApply));
       notify("選んだ項目を転記しました（未保存）");
     });
     button("転記を取り消す", actions, () => previewBox.replaceChildren());
@@ -629,8 +805,8 @@ syncDiscOptions();render();</script><script>(() => {
   }
   $("scan").onclick = () => scanBarcodes();
 
-  function openReview(candidate, query) {
-    review(candidate, query);
+  function openReview(candidate, query, targetId = null) {
+    review(candidate, query, targetId);
     const heading = previewBox.querySelector("h3");
     heading.tabIndex = -1;
     heading.focus({preventScroll: true});
@@ -681,7 +857,7 @@ syncDiscOptions();render();</script><script>(() => {
     return false;
   }
 
-  async function lookup(allowDuplicate = false) {
+  async function lookup(allowDuplicate = false, targetId = null) {
     if (queueRun) return notify("一覧検索を中断してから、個別検索を始めてください。");
     const kind = $("lookupType").value;
     if (kind !== "catno" && kind !== "barcode") {
@@ -700,7 +876,7 @@ syncDiscOptions();render();</script><script>(() => {
       return;
     }
     const saved = kind === "barcode" ? barcodeDuplicate(query) : duplicate(query, "");
-    if (saved && allowDuplicate !== true) {
+    if (saved && allowDuplicate !== true && targetId === null) {
       node("p", "登録済み候補「" + saved.title + "」があります。", results);
       button("所有確認を開く", results, () => {
         $("ownerQuery").value = kind === "barcode" ? saved.barcode : query;
@@ -718,10 +894,15 @@ syncDiscOptions();render();</script><script>(() => {
       results.replaceChildren();
       node("p", "検索を取り消しました。", results);
     }
-    button("登録フォームで手入力する", controls, () => {
-      cancel();
-      startManual(kind, query);
-    });
+    if (targetId !== null) {
+      node("p", "追記先：" + $("title").value + " ／ " + query, results);
+      button("編集中の盤に戻る", controls, () => { cancel(); show("register"); });
+    } else {
+      button("登録フォームで手入力する", controls, () => {
+        cancel();
+        startManual(kind, query);
+      });
+    }
     const webLink = node("a", "Webで番号を検索", controls);
     webLink.className = "btn";
     webLink.href = "https://www.google.com/search?" + new URLSearchParams({q: '"' + query + '" CD'});
@@ -736,7 +917,7 @@ syncDiscOptions();render();</script><script>(() => {
       message.textContent = text;
       message.focus();
       cancelButton.remove();
-      button("もう一度検索する", controls, lookup);
+      button("もう一度検索する", controls, () => lookup(allowDuplicate, targetId));
     }
 
     if (!(await waitForService(controller))) {
@@ -804,7 +985,7 @@ syncDiscOptions();render();</script><script>(() => {
             candidate.releaseId && "出典ID " + candidate.releaseId
           ].filter(Boolean);
           if (edition.length) node("p", edition.join(" ／ "), card).className = "muted";
-          button("この候補を確認", card, () => openReview(candidate, kind === "catno" ? query : ""));
+          button("この候補を確認", card, () => openReview(candidate, kind === "catno" ? query : "", targetId));
         }
       } catch (error) {
         if (!controller.signal.aborted) finish(error.name === "TimeoutError"
