@@ -1,0 +1,8 @@
+OCR dependencies served from this trial's own origin
+- tesseract.js 6.0.1 (browser and worker builds), Apache-2.0
+  https://www.npmjs.com/package/tesseract.js/v/6.0.1
+- tesseract.js-core 6.0.0 (LSTM WebAssembly build), see LICENSE-tesseract-core.txt
+  https://www.npmjs.com/package/tesseract.js-core/v/6.0.0
+- English traineddata 4.0.0_best_int from @tesseract.js-data/eng 1.0.0
+  https://www.npmjs.com/package/@tesseract.js-data/eng/v/1.0.0
+  Trained-data license: LICENSE-model.txt

@@ -53,7 +53,7 @@ function saveRecord(next=false){
    return notify('入力された作品のディスク番号まで枚数を指定してください');
   }
  }
-let title=$('title').value.trim();if(!title){show('register');$('title').focus();$('title').style.borderColor='#b12d35';$('title').setAttribute('aria-invalid','true');alert('「アルバム・BOX名」は必須です。入力してから保存してください。');return}let n=Number($('discNumber').value);if(!Number.isInteger(n)||n<1||n>500)return notify('枚数は1〜500の範囲で入力してください');let duplicate=records.find(r=>r.id!==editing&&(($('catno').value.trim()&&normalize(r.catno)===normalize($('catno').value.trim())&&normalize(r.label)===normalize($('label').value.trim()))||($('barcode').value.trim()&&r.barcode===$('barcode').value.trim())));if(duplicate&&!confirm('同じ規格番号またはバーコードの登録があります：'+duplicate.title+'。続けますか？'))return;stashDisc();let prev=records.find(r=>r.id===editing),discs=Array.from({length:n},(_,i)=>({number:i+1,tracks:parseManual(discDraft[i+1]||''),works:parseWorks(workDraft[i+1]||'')}));let r={...prev,id:editing||String(Date.now())+'-'+Math.random().toString(36).slice(2),kind:$('kind').value,mediaType:$('mediaType').value,title,label:$('label').value.trim(),catno:$('catno').value.trim(),barcode:$('barcode').value.trim(),year:$('year').value.trim(),duration:$('duration').value.trim(),director:$('director').value.trim(),cast:$('cast').value.trim(),venue:$('venue').value.trim(),avSpecs:$('avSpecs').value.trim(),price:$('price').value.trim(),notes:$('notes').value.trim(),composer:$('composer').value.trim()||(offlineDraft?'':guessComposer(title)),conductor:$('conductor').value.trim(),ensemble:$('ensemble').value.trim(),front:photos.front,back:photos.back,discs,updated:new Date().toISOString()};const beforeExternalSave=offlineDraft?records.slice():null;if(!offlineDraft)enrichTracks(r);if(prev){let i=records.indexOf(prev);records[i]=r}else records.unshift(r);if(persist()){try{let draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(draft&&draft.editing===editing)localStorage.removeItem(DRAFT_KEY)}catch{}reset();show(next?'register':'library');notify(next?'保存しました。次の作品を登録できます':'作品を保存しました')}else if(beforeExternalSave){records=beforeExternalSave}}$('fillComposers').onclick=()=>{let candidates=records.filter(r=>!r.composer&&(composerOf(r)||guessComposer(r.title||'')));if(!candidates.length)return notify('補完できる作曲家はありません。手入力で設定してください。');let list=candidates.map(r=>'・'+r.title+' → '+(composerOf(r)||guessComposer(r.title))).join('\n');if(!confirm('次の'+candidates.length+'件に作曲家を補完します。既存値は変更しません。\n'+list))return;let old=JSON.stringify(records);for(let r of candidates){r.composer=composerOf(r)||guessComposer(r.title);enrichTracks(r)}if(!persist())records=JSON.parse(old);render();notify('作曲家を補完しました')};$('save').onclick=()=>saveRecord(false);$('saveNext').onclick=()=>saveRecord(true);function trackHierarchy(ts){
+let title=$('title').value.trim();if(!title){show('register');$('title').focus();$('title').style.borderColor='#b12d35';$('title').setAttribute('aria-invalid','true');alert('「アルバム・BOX名」は必須です。入力してから保存してください。');return}let n=Number($('discNumber').value);if(!Number.isInteger(n)||n<1||n>500)return notify('枚数は1〜500の範囲で入力してください');let duplicate=records.find(r=>r.id!==editing&&(($('catno').value.trim()&&normalize(r.catno)===normalize($('catno').value.trim())&&normalize(r.label)===normalize($('label').value.trim()))||($('barcode').value.trim()&&r.barcode===$('barcode').value.trim())));if(duplicate&&!confirm('同じ規格番号またはバーコードの登録があります：'+duplicate.title+'。続けますか？'))return;stashDisc();let prev=records.find(r=>r.id===editing),discs=Array.from({length:n},(_,i)=>({number:i+1,tracks:parseManual(discDraft[i+1]||''),works:parseWorks(workDraft[i+1]||'')}));let r={...prev,id:editing||String(Date.now())+'-'+Math.random().toString(36).slice(2),kind:$('kind').value,mediaType:$('mediaType').value,title,label:$('label').value.trim(),catno:$('catno').value.trim(),barcode:$('barcode').value.trim(),year:$('year').value.trim(),duration:$('duration').value.trim(),director:$('director').value.trim(),cast:$('cast').value.trim(),venue:$('venue').value.trim(),avSpecs:$('avSpecs').value.trim(),price:$('price').value.trim(),notes:$('notes').value.trim(),composer:$('composer').value.trim()||(offlineDraft?'':guessComposer(title)),conductor:$('conductor').value.trim(),ensemble:$('ensemble').value.trim(),front:photos.front,back:photos.back,discs,updated:new Date().toISOString()};const beforeExternalSave=offlineDraft?records.slice():null;if(!offlineDraft)enrichTracks(r);if(prev){let i=records.indexOf(prev);records[i]=r}else records.unshift(r);if(persist()){try{let draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(draft&&draft.editing===editing)localStorage.removeItem(DRAFT_KEY)}catch{}reset();show(next?'register':'library');notify(next?'保存しました。次の作品を登録できます':'作品を保存しました');document.dispatchEvent(new CustomEvent('mcl-record-saved',{detail:{record:r,next}}))}else if(beforeExternalSave){records=beforeExternalSave}}$('fillComposers').onclick=()=>{let candidates=records.filter(r=>!r.composer&&(composerOf(r)||guessComposer(r.title||'')));if(!candidates.length)return notify('補完できる作曲家はありません。手入力で設定してください。');let list=candidates.map(r=>'・'+r.title+' → '+(composerOf(r)||guessComposer(r.title))).join('\n');if(!confirm('次の'+candidates.length+'件に作曲家を補完します。既存値は変更しません。\n'+list))return;let old=JSON.stringify(records);for(let r of candidates){r.composer=composerOf(r)||guessComposer(r.title);enrichTracks(r)}if(!persist())records=JSON.parse(old);render();notify('作曲家を補完しました')};$('save').onclick=()=>saveRecord(false);$('saveNext').onclick=()=>saveRecord(true);function trackHierarchy(ts){
  let out=[],cur=null;
  for(const t of ts||[]){let title=String(t.title||'').trim();let movement=/^(?:[-–—]|(?:第\s*[一二三四五六七八九十0-9]+\s*楽章)|(?:[IVX]+|[1-9])\s*[.．:)：-]\s*|(?:Allegro|Adagio|Andante|Largo|Scherzo|Finale|Presto|Larghetto|Menuetto)\b)/i.test(title);
  if(movement&&cur){cur.movements.push(title);continue}
@@ -315,9 +315,9 @@ syncDiscOptions();render();</script><script>(() => {
     const link = document.createElement("a");
     try {
       const url = new URL(candidate.sourceUrl);
-      if (url.protocol === "https:" && [
+      if (url.protocol === "https:" && (candidate.source === "貼り付け" || [
         "www.discogs.com", "discogs.com", "musicbrainz.org", "ndlsearch.ndl.go.jp"
-      ].includes(url.hostname)) {
+      ].includes(url.hostname))) {
         link.href = url.href;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
@@ -398,7 +398,8 @@ syncDiscOptions();render();</script><script>(() => {
       const fieldsToApply = checkedFields.filter(field => !$(field.id).value.trim());
       const currentOrSelected = id => $(id).value.trim() ||
         fieldsToApply.find(field => field.id === id)?.value || "";
-      const found = duplicate(currentOrSelected("catno") || query, currentOrSelected("label") || candidate.label);
+      const found = barcodeDuplicate(currentOrSelected("barcode") || candidate.barcode) ||
+        duplicate(currentOrSelected("catno") || query, currentOrSelected("label") || candidate.label);
       if (found) {
         status.textContent = "登録済み候補「" + found.title + "」があります。所有確認で照合してください。";
         return;
@@ -473,7 +474,171 @@ syncDiscOptions();render();</script><script>(() => {
     button("転記を取り消す", actions, () => previewBox.replaceChildren());
   }
 
+  function barcodeKey(value) {
+    const digits = String(value ?? "").normalize("NFKC").replace(/[\s-]/g, "");
+    if (!/^(?:\d{8}|\d{12,13})$/.test(digits)) return "";
+    const sum = [...digits].reverse().reduce((total, digit, i) => total + Number(digit) * (i % 2 ? 3 : 1), 0);
+    return sum % 10 === 0 ? digits : "";
+  }
+
+  function barcodeDuplicate(value) {
+    const key = barcodeKey(value);
+    if (!key) return null;
+    const canonical = digits => digits.length >= 12 ? digits.padStart(13, "0") : digits;
+    return records.find(record => canonical(barcodeKey(record.barcode)) === canonical(key));
+  }
+
+  function startManual(kind, query) {
+    const id = kind === "barcode" ? "barcode" : "catno";
+    if (editing === null && !$(id).value.trim()) $(id).value = query;
+    offlineStart("分かる項目を手入力してください。収録作品が空欄でも保存できます。");
+  }
+
+  const pastePanel = node("details", "", $("lookup"));
+  node("summary", "Webで見つけた商品情報を貼り付ける", pastePanel);
+  node("p", "項目名のある行を貼り付けます。例：商品番号：KICC-3063。出典URLは任意です。", pastePanel);
+  const pasteLabel = node("label", "商品情報のテキスト", pastePanel);
+  const pasteText = node("textarea", "", pasteLabel);
+  pasteText.maxLength = 12000;
+  pasteText.placeholder = "アルバム名：…\n作曲家：…\n収録作品：…\n商品番号：…\nJAN：…";
+  const sourceLabel = node("label", "出典URL（任意）", pastePanel);
+  const sourceInput = node("input", "", sourceLabel);
+  sourceInput.type = "url";
+  const pasteStatus = node("p", "", pastePanel);
+  pasteStatus.setAttribute("role", "status");
+  button("貼り付けた情報を確認", pastePanel, () => {
+    const fields = {};
+    const works = [];
+    const names = [
+      ["title", /^(商品名|アルバム名|タイトル)$/],
+      ["catalog", /^(商品番号|規格番号|品番)$/],
+      ["barcode", /^(JAN(?:コード)?|バーコード)$/i],
+      ["label", /^(レーベル|発売元)$/],
+      ["composer", /^作曲(?:家|者)?$/],
+      ["conductor", /^指揮(?:者)?$/],
+      ["ensemble", /^演奏(?:家|団体)?$/],
+      ["media", /^(品種|盤種|媒体)$/],
+      ["count", /^(枚数|ディスク枚数)$/],
+      ["works", /^(作品|収録作品)$/]
+    ];
+    for (const line of pasteText.value.split(/\r?\n/)) {
+      const match = line.trim().match(/^([^:：]+)[:：]\s*(.+)$/);
+      if (!match) continue;
+      const spec = names.find(([, pattern]) => pattern.test(match[1].trim()));
+      if (!spec) continue;
+      const value = match[2].trim();
+      if (spec[0] === "works") {
+        if (value && !works.includes(value)) works.push(value);
+      } else if (value && !fields[spec[0]]) {
+        fields[spec[0]] = value;
+      }
+    }
+    const count = fields.count?.normalize("NFKC").match(/^([1-9]\d{0,2})\s*(?:枚)?$/);
+    const media = {"CD":"CD", "DVD":"DVD", "BLU-RAY":"Blu-ray"}[fields.media?.toUpperCase()] || null;
+    const barcode = barcodeKey(fields.barcode);
+    if (!Object.keys(fields).length && !works.length) {
+      pasteStatus.textContent = "項目名と「：」を含むテキストを貼り付けてください。";
+      return;
+    }
+    let sourceUrl = "";
+    if (sourceInput.value.trim()) {
+      try {
+        const url = new URL(sourceInput.value.trim());
+        if (url.protocol !== "https:" || url.username || url.password) throw Error();
+        sourceUrl = url.href;
+      } catch {
+        pasteStatus.textContent = "出典URLはhttpsのページを指定するか、空欄にしてください。";
+        return;
+      }
+    }
+    clearResults();
+    pasteStatus.textContent = fields.barcode && !barcode ? "バーコードの形式を確認してください。ほかの項目は確認欄に表示しました。" : "";
+    openReview({
+      source: "貼り付け", sourceUrl, albumTitle: fields.title, returnedCatalogNumber: fields.catalog,
+      barcode, label: fields.label, mediaType: media,
+      discCount: count && Number(count[1]) <= 500 ? Number(count[1]) : null,
+      reportedDiscCount: null,
+      credits: {composers: fields.composer ? [fields.composer] : [], conductors: fields.conductor ? [fields.conductor] : [],
+        ensembles: fields.ensemble ? [fields.ensemble] : [], performers: [], unclassified: []},
+      workSuggestions: works.map(title => ({title, sourceRows: [title]})), unassignedTrackTitles: []
+    }, "");
+  });
+
+  let cameraPending = false;
+  async function scanBarcodes(collect = false) {
+    if (cameraPending) return;
+    if (!("BarcodeDetector" in window) || !navigator.mediaDevices?.getUserMedia) {
+      notify("この端末でカメラ読取を使えません。バーコードを入力して検索できます。");
+      return;
+    }
+    cameraPending = true;
+    let stream, panel;
+    let active = true;
+    function stop() {
+      if (!active) return;
+      active = false;
+      stream?.getTracks().forEach(track => track.stop());
+      panel?.remove();
+    }
+    try {
+      const supported = await BarcodeDetector.getSupportedFormats();
+      const formats = ["ean_13", "ean_8", "upc_a"].filter(format => supported.includes(format));
+      if (!formats.length) throw Error("対応するバーコード形式がありません");
+      const detector = new BarcodeDetector({formats});
+      stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: "environment"}}});
+      panel = node("div", "", document.body);
+      panel.style.cssText = "position:fixed;inset:0;z-index:10;background:#000d;display:grid;place-content:center;gap:12px";
+      const video = node("video", "", panel);
+      video.playsInline = video.muted = true;
+      video.style.cssText = "max-width:95vw;max-height:70vh";
+      video.srcObject = stream;
+      button("撮影を終了", panel, stop);
+      const status = node("p", "バーコードをカメラに向けてください。", panel);
+      status.style.color = "white";
+      await video.play();
+      let lastRead = "";
+      while (active) {
+        const codes = await detector.detect(video);
+        if (!active) break;
+        const code = codes.map(result => barcodeKey(result.rawValue)).find(Boolean);
+        if (collect && code) {
+          if (lastRead !== code) {
+            const added = addToQueue({kind: "barcode", query: code});
+            status.textContent = code + (added ? " を一覧に追加しました。" : " はすでに一覧にあります。");
+            lastRead = code;
+          }
+          await new Promise(resolve => setTimeout(resolve, 350));
+          continue;
+        }
+        if (code) {
+          stop();
+          $("lookupType").value = "barcode";
+          $("lookupValue").value = code;
+          lookup();
+          break;
+        }
+        if (codes.length) status.textContent = "番号を確定できません。バーコード全体を映してください。";
+        await new Promise(resolve => setTimeout(resolve, 350));
+      }
+    } catch (error) {
+      if (active) notify("カメラを利用できません。番号を手入力できます。");
+    } finally {
+      stop();
+      cameraPending = false;
+    }
+  }
+  $("scan").onclick = () => scanBarcodes();
+
+  function openReview(candidate, query) {
+    review(candidate, query);
+    const heading = previewBox.querySelector("h3");
+    heading.tabIndex = -1;
+    heading.focus({preventScroll: true});
+    heading.scrollIntoView({block: "start"});
+  }
+
   const serviceOrigin = "https://mcl-search-trial.onrender.com";
+  const ocrBase = new URL("./ocr/", document.baseURI);
   let activeLookup;
   let trialAccessKey = "";
   const wakeBudget = 95000;
@@ -516,16 +681,34 @@ syncDiscOptions();render();</script><script>(() => {
     return false;
   }
 
-  async function lookup() {
-    if ($("lookupType").value !== "catno") {
+  async function lookup(allowDuplicate = false) {
+    if (queueRun) return notify("一覧検索を中断してから、個別検索を始めてください。");
+    const kind = $("lookupType").value;
+    if (kind !== "catno" && kind !== "barcode") {
       clearResults();
       node("p", "試験版の外部検索は規格番号に対応しています。", results);
       button("登録フォームで手入力する", results, () => offlineStart("分かる項目を入力してください。"));
       return;
     }
-    const query = $("lookupValue").value.trim();
-    if (!query) return notify("規格番号を入力してください");
+    const input = $("lookupValue").value.trim();
+    if (!input) return notify("番号を入力してください");
+    const query = kind === "barcode" ? barcodeKey(input) : input;
     clearResults();
+    if (!query) {
+      node("p", "バーコードの桁数・検査数字を確認してください。", results);
+      button("登録フォームで手入力する", results, () => startManual(kind, input));
+      return;
+    }
+    const saved = kind === "barcode" ? barcodeDuplicate(query) : duplicate(query, "");
+    if (saved && allowDuplicate !== true) {
+      node("p", "登録済み候補「" + saved.title + "」があります。", results);
+      button("所有確認を開く", results, () => {
+        $("ownerQuery").value = kind === "barcode" ? saved.barcode : query;
+        show("owner");
+      });
+      button("別の盤か調べる", results, () => lookup(true));
+      return;
+    }
     const controller = new AbortController();
     activeLookup = controller;
     const controls = node("div", "", results);
@@ -537,14 +720,21 @@ syncDiscOptions();render();</script><script>(() => {
     }
     button("登録フォームで手入力する", controls, () => {
       cancel();
-      offlineStart("分かる項目を手入力してください。収録作品が空欄でも保存できます。");
+      startManual(kind, query);
     });
+    const webLink = node("a", "Webで番号を検索", controls);
+    webLink.className = "btn";
+    webLink.href = "https://www.google.com/search?" + new URLSearchParams({q: '"' + query + '" CD'});
+    webLink.target = "_blank";
+    webLink.rel = "noopener noreferrer";
     const cancelButton = button("検索を取り消す", controls, cancel);
     const message = node("p", "検索サービスの準備を確認中です。休止中は約1分かかることがあります。", results);
     message.setAttribute("role", "status");
+    message.tabIndex = -1;
 
     function finish(text) {
       message.textContent = text;
+      message.focus();
       cancelButton.remove();
       button("もう一度検索する", controls, lookup);
     }
@@ -559,31 +749,37 @@ syncDiscOptions();render();</script><script>(() => {
       message.textContent = "外部データベースを検索中…";
       try {
         const headers = trialAccessKey ? {Authorization: "Bearer " + trialAccessKey} : {};
-        const response = await fetch(serviceOrigin + "/api/catalog?" + new URLSearchParams({number: query}),
+        const response = await fetch(serviceOrigin + "/api/catalog?" + new URLSearchParams({[kind === "barcode" ? "barcode" : "number"]: query}),
           requestOptions(controller, 25000, headers));
         if (controller.signal.aborted) return;
         if (response.status === 401) {
+          const rejected = Boolean(trialAccessKey);
           trialAccessKey = "";
-          message.textContent = "検索サービス専用キーを入力してください。";
+          message.textContent = rejected
+            ? "キーが受け付けられませんでした。Renderの mcl-search-trial の値を確認してください。"
+            : "検索サービス専用キーを入力してください。";
           const form = node("form", "", results);
           const label = node("label", "検索サービス専用キー", form);
           const input = node("input", "", label);
           input.type = "password";
           input.autocomplete = "off";
           input.required = true;
-          input.minLength = 32;
-          input.maxLength = 128;
+          input.setAttribute("aria-describedby", "entry-key-status");
+          message.id = "entry-key-status";
           const submit = node("button", "キーを確認して検索", form);
           submit.type = "submit";
           form.onsubmit = event => {
             event.preventDefault();
-            if (!/^[!-~]{32,128}$/.test(input.value)) {
-              message.textContent = "検索サービス専用キーの形式をご確認ください。";
+            const value = input.value.trim();
+            if (!/^[!-~]{32,128}$/.test(value)) {
+              message.textContent = "キーの形式を確認してください。Renderの mcl-search-trial の値を入力します。";
+              input.focus();
               return;
             }
-            trialAccessKey = input.value;
+            trialAccessKey = value;
             input.value = "";
             form.remove();
+            message.focus();
             search();
           };
           input.focus();
@@ -608,16 +804,12 @@ syncDiscOptions();render();</script><script>(() => {
             candidate.releaseId && "出典ID " + candidate.releaseId
           ].filter(Boolean);
           if (edition.length) node("p", edition.join(" ／ "), card).className = "muted";
-          button("この候補を確認", card, () => {
-            review(candidate, query);
-            const heading = previewBox.querySelector("h3");
-            heading.tabIndex = -1;
-            heading.focus({preventScroll: true});
-            heading.scrollIntoView({block: "start"});
-          });
+          button("この候補を確認", card, () => openReview(candidate, kind === "catno" ? query : ""));
         }
-      } catch {
-        if (!controller.signal.aborted) finish("検索用サービスから応答を取得できませんでした。");
+      } catch (error) {
+        if (!controller.signal.aborted) finish(error.name === "TimeoutError"
+          ? "検索が時間内に終わりませんでした。もう一度検索するか、手入力に進めます。"
+          : "検索用サービスから応答を取得できませんでした。もう一度検索するか、手入力に進めます。");
       }
     }
     await search();
@@ -629,6 +821,481 @@ syncDiscOptions();render();</script><script>(() => {
     results.replaceChildren();
     previewBox.replaceChildren();
   }
+  const queueKey = "myclassical-v03-lookup-queue";
+  const queue = new Map();
+  const pendingStatuses = new Set(["pending", "refresh"]);
+  const storedStatuses = new Set(["pending", "refresh", "empty", "error"]);
+
+  function queueId(kind, query) {
+    return kind + ":" + (kind === "barcode" && query.length >= 12 ? query.padStart(13, "0") : numberKey(query));
+  }
+
+  function queueEntry(line) {
+    const text = line.normalize("NFKC").trim();
+    if (/^[\d -]+$/.test(text) && [8, 12, 13].includes(text.replace(/[ -]/g, "").length)) {
+      const code = barcodeKey(text);
+      return code ? {kind: "barcode", query: code} : null;
+    }
+    return /^[A-Z0-9][A-Z0-9 ./+‐‑‒–—−-]{0,79}$/i.test(text) ? {kind: "catno", query: text} : null;
+  }
+
+  try {
+    const stored = JSON.parse(localStorage.getItem(queueKey) || "[]");
+    if (Array.isArray(stored)) for (const row of stored) {
+      if (typeof row?.query !== "string") continue;
+      const entry = queueEntry(row.query);
+      if (!entry || entry.kind !== row.kind) continue;
+      entry.status = storedStatuses.has(row.status) ? row.status : "pending";
+      queue.set(queueId(entry.kind, entry.query), entry);
+    }
+  } catch {
+    // The collection is independent of the queue.
+  }
+
+  const queuePanel = node("details", "", $("lookup"));
+  queuePanel.className = "card";
+  actions.after(queuePanel);
+  node("summary", "複数のCDを順番に検索", queuePanel);
+  node("p", "規格番号やバーコードを1行に1件入れるか、カメラで追加してください。登録は1件ずつ確認できます。", queuePanel);
+  const queueLabel = node("label", "規格番号・バーコード一覧", queuePanel);
+  const queueText = node("textarea", "", queueLabel);
+  queueText.placeholder = "KICC-3063\n4988003307844";
+  const queueActions = node("div", "", queuePanel);
+  queueActions.className = "actions";
+  const queueStatus = node("p", "", queuePanel);
+  queueStatus.setAttribute("role", "status");
+  const queueAuth = node("div", "", queuePanel);
+  const queueRows = node("div", "", queuePanel);
+  let queueRun = null;
+  let selectedQueueEntry = null;
+
+  function persistQueue() {
+    const state = [...queue.values()].map(({kind, query, status}) => ({
+      kind, query, status: status === "found" ? "refresh" : status === "running" ? "pending" : status
+    }));
+    try {
+      localStorage.setItem(queueKey, JSON.stringify(state));
+    } catch {
+      notify("検索待ち一覧を端末に保存できませんでした。この画面を閉じると一覧が失われます。");
+    }
+  }
+
+  function addToQueue(entry, update = true) {
+    const id = queueId(entry.kind, entry.query);
+    if (queue.has(id)) return false;
+    queue.set(id, {...entry, status: "pending"});
+    if (update) {
+      persistQueue();
+      renderQueue();
+    }
+    return true;
+  }
+
+  button("一覧に追加", queueActions, () => {
+    let added = 0, duplicates = 0;
+    const invalid = [];
+    for (const raw of queueText.value.split(/\r?\n/)) {
+      if (!raw.trim()) continue;
+      const entry = queueEntry(raw);
+      if (!entry) invalid.push(raw);
+      else if (addToQueue(entry, false)) added++;
+      else duplicates++;
+    }
+    if (added) {
+      persistQueue();
+      renderQueue();
+    }
+    queueText.value = invalid.join("\n");
+    queueStatus.textContent = added + "件追加" + (duplicates ? " ／ 重複 " + duplicates + "件" : "") +
+      (invalid.length ? " ／ 形式を確認する行 " + invalid.length + "件を入力欄に残しました。" : "");
+  });
+  button("カメラで連続追加する", queueActions, () => scanBarcodes(true));
+  button("未検索を順番に検索", queueActions, () => runQueue());
+  button("エラー分を再検索", queueActions, () => runQueue("error"));
+  button("検索を中断", queueActions, () => {
+    queueRun?.abort();
+    queueAuth.replaceChildren();
+    queueStatus.textContent = "中断しました。未処理の番号は一覧に残ります。";
+  });
+
+  function registered(entry) {
+    return entry.kind === "barcode" ? barcodeDuplicate(entry.query) : duplicate(entry.query, "");
+  }
+
+  function renderQueue() {
+    queueRows.replaceChildren();
+    const labels = {pending:"未検索", running:"検索中", found:"候補あり", refresh:"前回候補あり・再検索できます",
+      empty:"候補なし", error:"通信エラー"};
+    if (!queue.size) node("p", "検索待ちの番号はありません。", queueRows);
+    for (const [id, entry] of queue) {
+      const row = node("div", "", queueRows);
+      row.className = "card";
+      row.dataset.queueId = id;
+      const record = registered(entry);
+      node("strong", entry.query, row);
+      node("p", record ? "登録済み候補あり：" + record.title : labels[entry.status], row);
+      if (entry.errors?.length) node("p", entry.errors.join(" ／ "), row);
+      const actions = node("div", "", row);
+      actions.className = "actions";
+      if (record) {
+        button("所有確認", actions, () => {
+          $("ownerQuery").value = entry.kind === "barcode" ? record.barcode : entry.query;
+          show("owner");
+        });
+        button("別の盤か調べる", actions, () => runQueue(entry));
+      } else {
+        button("この番号を検索", actions, () => runQueue(entry));
+        button("番号を入れて手入力", actions, () => {
+          selectedQueueEntry = entry;
+          startManual(entry.kind, entry.query);
+        });
+      }
+      button("一覧から外す", actions, () => {
+        if (entry.status === "running") return;
+        queue.delete(id);
+        persistQueue();
+        renderQueue();
+      });
+      for (const candidate of entry.candidates || []) {
+        const card = node("div", "", row);
+        card.className = "card";
+        node("p", (candidate.albumTitle || "名称未取得") + " ／ " + candidate.source, card);
+        const edition = [candidate.label, candidate.mediaType, candidate.country, candidate.released,
+          candidate.barcode, candidate.releaseId && "出典ID " + candidate.releaseId].filter(Boolean);
+        if (edition.length) node("p", edition.join(" ／ "), card);
+        button("候補を確認", card, () => {
+          selectedQueueEntry = entry;
+          openReview(candidate, entry.kind === "catno" ? entry.query : "");
+        });
+      }
+    }
+  }
+
+  function queueKeyForm(target, rejected) {
+    trialAccessKey = "";
+    queueAuth.replaceChildren();
+    const form = node("form", "", queueAuth);
+    const label = node("label", "一覧検索の専用キー", form);
+    const input = node("input", "", label);
+    input.type = "password";
+    input.required = true;
+    input.autocomplete = "off";
+    const submit = node("button", "キーを確認して一覧検索", form);
+    submit.type = "submit";
+    queueStatus.textContent = rejected ? "キーが受け付けられませんでした。試験版のキーを確認してください。"
+      : "一覧検索を始めるには検索サービス専用キーを入力してください。";
+    form.onsubmit = event => {
+      event.preventDefault();
+      const value = input.value.trim();
+      if (!/^[!-~]{32,128}$/.test(value)) {
+        queueStatus.textContent = "試験版のキーの形式を確認してください。";
+        return;
+      }
+      trialAccessKey = value;
+      form.remove();
+      runQueue(target);
+    };
+    input.focus();
+  }
+
+  async function runQueue(target) {
+    if (queueRun) return;
+    // The single lookup and queue share the service and must not run simultaneously.
+    if (activeLookup) clearResults();
+    const selected = [...queue.values()].filter(entry => {
+      if (target === entry) return true;
+      if (typeof target === "object" || registered(entry)) return false;
+      return target === "error" ? entry.status === "error" : pendingStatuses.has(entry.status);
+    });
+    if (!selected.length) {
+      queueStatus.textContent = "検索する番号はありません。";
+      renderQueue();
+      return;
+    }
+    const controller = new AbortController();
+    queueRun = controller;
+    queueAuth.replaceChildren();
+    queueStatus.textContent = "検索サービスの起動を待っています…";
+    try {
+      if (!(await waitForService(controller))) {
+        if (!controller.signal.aborted) queueStatus.textContent = "検索サービスが応答しません。番号は一覧に残っています。";
+        return;
+      }
+      let searched = 0;
+      for (const entry of selected) {
+        if (controller.signal.aborted) return;
+        if (!queue.has(queueId(entry.kind, entry.query)) || (entry !== target && registered(entry))) continue;
+        const previous = entry.status;
+        entry.status = "running";
+        queueStatus.textContent = entry.query + " を検索中…";
+        renderQueue();
+        let limited = false;
+        try {
+          const parameter = entry.kind === "barcode" ? "barcode" : "number";
+          const headers = trialAccessKey ? {Authorization: "Bearer " + trialAccessKey} : {};
+          const response = await fetch(serviceOrigin + "/api/catalog?" + new URLSearchParams({[parameter]: entry.query}),
+            requestOptions(controller, 25000, headers));
+          if (response.status === 401) {
+            const rejected = Boolean(trialAccessKey);
+            entry.status = previous;
+            queueKeyForm(target, rejected);
+            return;
+          }
+          if (!response.ok && response.status !== 400 && response.status !== 429) throw Error("lookup unavailable");
+          const {candidates, errors} = await response.json();
+          if (controller.signal.aborted) {
+            entry.status = previous;
+            return;
+          }
+          entry.candidates = candidates;
+          entry.errors = errors;
+          entry.status = candidates.length ? "found" : errors.length ? "error" : "empty";
+          limited = !candidates.length && (response.status === 429 || errors.some(error => /429|混み合/.test(error)));
+        } catch {
+          if (controller.signal.aborted) {
+            entry.status = previous;
+            return;
+          }
+          entry.status = "error";
+          entry.candidates = [];
+          entry.errors = ["検索用サービスから応答を取得できませんでした。"];
+        } finally {
+          persistQueue();
+          renderQueue();
+        }
+        searched++;
+        if (limited) {
+          queueStatus.textContent = "通信制限で中断しました。時間をおいてエラー分と未検索分を再開できます。";
+          return;
+        }
+        if (entry !== selected.at(-1)) await pause(controller, 700);
+      }
+      if (!controller.signal.aborted) queueStatus.textContent = searched + "件の検索が終わりました。";
+    } finally {
+      queueRun = null;
+    }
+  }
+
+  document.addEventListener("mcl-record-saved", ({detail: {record, next}}) => {
+    const entry = selectedQueueEntry;
+    selectedQueueEntry = null;
+    if (!entry) return;
+    const number = entry.kind === "barcode" ? barcodeKey(record.barcode) : record.catno;
+    if (queueId(entry.kind, number || "") !== queueId(entry.kind, entry.query)) return;
+    renderQueue();
+    if (!next) return;
+    show("lookup");
+    queuePanel.open = true;
+    const nextEntry = [...queue.values()].find(row => !registered(row));
+    const nextId = nextEntry && queueId(nextEntry.kind, nextEntry.query);
+    const row = [...queueRows.children].find(item => item.dataset.queueId === nextId);
+    if (row) {
+      queueStatus.textContent = "保存しました。次の番号：" + nextEntry.query;
+      row.querySelector("button")?.focus();
+    } else {
+      queueStatus.textContent = "一覧に未登録の番号はありません。";
+      queuePanel.scrollIntoView({block: "start"});
+    }
+  });
+  document.querySelector('[data-tab="lookup"]').addEventListener("click", renderQueue);
+  renderQueue();
+
+  const ocrPanel = node("details", "", $("lookup"));
+  ocrPanel.className = "card";
+  queuePanel.after(ocrPanel);
+  node("summary", "写真から規格番号を読み取る", ocrPanel);
+  node("p", "背表紙や帯を数枚ずつ、明るい場所で撮影してください。英数字の品番を端末内で読み取ります。Oと0などは、写真と照合して修正してください。", ocrPanel);
+  const imageLabel = node("label", "撮影済みの写真を選ぶ", ocrPanel);
+  const imageInput = node("input", "", imageLabel);
+  imageInput.type = "file";
+  imageInput.accept = "image/*";
+  imageInput.multiple = true;
+  const captureLabel = node("label", "カメラで撮影する（対応端末）", ocrPanel);
+  const captureInput = node("input", "", captureLabel);
+  captureInput.type = "file";
+  captureInput.accept = "image/*";
+  captureInput.setAttribute("capture", "environment");
+  const angleLabel = node("label", "品番の文字を横向きにする", ocrPanel);
+  const angleInput = node("select", "", angleLabel);
+  for (const [value, title] of [[0, "そのまま"], [90, "右に90度"], [270, "左に90度"], [180, "上下を反転"]]) {
+    angleInput.add(new Option(title, String(value)));
+  }
+  const ocrActions = node("div", "", ocrPanel);
+  ocrActions.className = "actions";
+  const ocrStatus = node("p", "", ocrPanel);
+  ocrStatus.setAttribute("role", "status");
+  const ocrResults = node("div", "", ocrPanel);
+  let ocrLoading;
+  let ocrBusy = false;
+  let photosForOcr = [];
+  let extracted = [];
+
+  function loadOcr() {
+    if (!ocrLoading) {
+      ocrLoading = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = new URL("tesseract.min.js", ocrBase).href;
+        script.onload = () => resolve(window.Tesseract);
+        script.onerror = () => {
+          ocrLoading = null;
+          script.remove();
+          reject(Error("OCRの読み込みに失敗しました"));
+        };
+        document.head.append(script);
+      });
+    }
+    return ocrLoading;
+  }
+
+  function extractCatalogues(text) {
+    const cleaned = text.normalize("NFKC").replace(/[‐‑‒–—−]/g, "-");
+    const observed = new Map();
+    const genericWords = /^(?:DISC|CD|DVD|VOL|ISBN|EAN|JAN|UPC|LIVE|COPYRIGHT)$/;
+    const patterns = [
+      /\b([A-Z]{2,8}?)([ \t-]?[0-9OIL]{3,7}(?:[-/][0-9OIL]{1,5})?)\b/g,
+      /\b(\d{3}[ \t]+\d{3,6}[-/]\d{1,3})\b/g
+    ];
+    for (const pattern of patterns) for (const match of cleaned.matchAll(pattern)) {
+      if (genericWords.test(match[1]) || (match[2] && (match[2].match(/[0-9]/g) || []).length < 2)) continue;
+      const query = match[0].trim();
+      const entry = queueEntry(query);
+      if (entry?.kind === "catno") observed.set(queueId(entry.kind, entry.query), query);
+    }
+    return [...observed.values()];
+  }
+
+  async function photoCanvas(file, angle) {
+    const image = await createImageBitmap(file);
+    try {
+      const scale = Math.min(1, 2200 / Math.max(image.width, image.height));
+      const w = Math.max(1, Math.round(image.width * scale));
+      const h = Math.max(1, Math.round(image.height * scale));
+      const canvas = document.createElement("canvas");
+      const vertical = angle === 90 || angle === 270;
+      canvas.width = vertical ? h : w;
+      canvas.height = vertical ? w : h;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.rotate(angle * Math.PI / 180);
+      ctx.drawImage(image, -w / 2, -h / 2, w, h);
+      return canvas;
+    } finally {
+      image.close();
+    }
+  }
+
+  function choosePhotos(input, append) {
+    const files = [...input.files];
+    if (!files.length) return;
+    if (append) photosForOcr.push(...files);
+    else photosForOcr = files;
+    input.value = "";
+    ocrStatus.textContent = photosForOcr.length + "枚を選択しました。";
+  }
+
+  imageInput.onchange = () => choosePhotos(imageInput, false);
+  captureInput.onchange = () => choosePhotos(captureInput, true);
+  const runOcr = button("写真を読み取る", ocrActions, async () => {
+    if (ocrBusy || !photosForOcr.length) {
+      if (!ocrBusy) ocrStatus.textContent = "先に写真を選んでください。";
+      return;
+    }
+    if (photosForOcr.length > 6) {
+      ocrStatus.textContent = "一度に6枚までです。6枚以下を選び直してください。";
+      return;
+    }
+    ocrBusy = true;
+    runOcr.disabled = imageInput.disabled = captureInput.disabled = angleInput.disabled = addOcr.disabled = true;
+    ocrResults.replaceChildren();
+    extracted = [];
+    ocrStatus.textContent = "文字認識を準備しています。初回は認識用データを読み込みます。";
+    let worker;
+    let failed = 0;
+    try {
+      const Tesseract = await loadOcr();
+      worker = await Tesseract.createWorker("eng", 1, {
+        workerPath: new URL("worker.min.js", ocrBase).href,
+        corePath: new URL("tesseract-core-lstm.wasm.js", ocrBase).href,
+        langPath: ocrBase.href, workerBlobURL: false
+      });
+      await worker.setParameters({tessedit_pageseg_mode: "11"});
+      const angle = Number(angleInput.value);
+      for (const [index, file] of photosForOcr.entries()) {
+        const section = node("div", "", ocrResults);
+        section.className = "card";
+        node("h3", "写真 " + (index + 1), section);
+        try {
+          ocrStatus.textContent = (index + 1) + " / " + photosForOcr.length + "枚を読み取り中…";
+          if (file.size > 20 * 1024 * 1024) throw Error("Large photo");
+          const canvas = await photoCanvas(file, angle);
+          const preview = node("img", "", section);
+          preview.alt = "確認用の写真 " + (index + 1);
+          preview.style.cssText = "max-width:min(100%,540px);max-height:360px";
+          preview.src = canvas.toDataURL("image/jpeg", 0.75);
+          const {data} = await worker.recognize(canvas);
+          canvas.width = canvas.height = 0;
+          const codes = extractCatalogues(data.text);
+          if (!codes.length) node("p", "品番候補を見つけられませんでした。写真の向きを変えるか、番号を手入力できます。", section);
+          for (const code of codes) {
+            const row = node("div", "", section);
+            const check = checkbox("この番号を検索一覧に追加する", row);
+            const label = node("label", "規格番号候補", row);
+            const input = node("input", "", label);
+            input.value = code;
+            extracted.push({check, input});
+          }
+          const raw = node("details", "", section);
+          node("summary", "読み取った文字を表示", raw);
+          const transcript = node("pre", data.text || "文字は読み取れませんでした。", raw);
+          transcript.style.whiteSpace = "pre-wrap";
+        } catch {
+          failed++;
+          node("p", "この写真を読み取れませんでした。画像形式や大きさを確認してください。", section);
+        }
+      }
+      ocrStatus.textContent = extracted.length + "件の候補を読み取りました。" +
+        (failed ? " 読み取れない写真：" + failed + "枚。" : "") + " 番号を確認・修正してから追加してください。";
+    } catch {
+      ocrStatus.textContent = "文字認識を起動できませんでした。写真を選び直すか、検索一覧へ番号を貼り付けられます。";
+    } finally {
+      try {
+        if (worker) await worker.terminate();
+      } finally {
+        ocrBusy = false;
+        runOcr.disabled = imageInput.disabled = captureInput.disabled = angleInput.disabled = false;
+        addOcr.disabled = !extracted.length;
+      }
+    }
+  });
+
+  const addOcr = button("選んだ番号を検索一覧へ追加", ocrActions, () => {
+    const chosen = extracted.filter(row => row.check.checked);
+    if (!chosen.length) {
+      ocrStatus.textContent = "番号を確認し、追加する候補にチェックを入れてください。";
+      return;
+    }
+    let added = 0, invalid = 0;
+    for (const row of chosen) {
+      const entry = queueEntry(row.input.value);
+      if (!entry || entry.kind !== "catno") {
+        invalid++;
+        continue;
+      }
+      if (addToQueue(entry, false)) added++;
+    }
+    if (added) {
+      persistQueue();
+      renderQueue();
+    }
+    ocrStatus.textContent = added + "件追加しました。" +
+      (invalid ? " 形式を確認する候補：" + invalid + "件。" : "") +
+      (chosen.length > added + invalid ? " 一覧にある番号は重複追加しませんでした。" : "");
+    if (added) queuePanel.open = true;
+  });
+  addOcr.disabled = true;
+
   $("lookupFromForm").addEventListener("click", clearResults);
   $("lookupValue").addEventListener("input", clearResults);
   $("lookupType").addEventListener("change", clearResults);
